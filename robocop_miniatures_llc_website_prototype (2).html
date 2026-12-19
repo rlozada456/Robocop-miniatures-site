@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Robocop Miniatures, LLC — Precision 8K SLA Printing &amp; Custom 3D Studio</title>
+  <title>Robocop Miniatures, LLC — 16K SLA Custom Miniatures &amp; Youth Baseball Action Figures</title>
   <meta
     name="description"
-    content="Robocop Miniatures, LLC offers 8K SLA resin printing, custom Photo-to-3D figurines, wargaming miniatures, business 3D models, and full studio commission painting."
+    content="Robocop Miniatures, LLC crafts custom 16K SLA Youth Baseball Action Figures (4&quot; to 12&quot;) from game-day photos, wargaming miniatures, Photo-to-3D keepsakes, and business 3D models."
   />
 
-  <!-- Google Fonts: Space Grotesk (Display) & Inter (Editorial Sans) -->
+  <!-- Google Fonts: Space Grotesk (Editorial Display) & Inter (Clean Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -28,11 +28,12 @@
             display: ['Space Grotesk', 'sans-serif'],
           },
           colors: {
-            obsidian: '#0B0D12',
-            obsidianCard: '#121620',
-            canvas: '#F8F9FA',
+            obsidian: '#0B0E14',
+            obsidianCard: '#121722',
+            canvas: '#F8FAFC',
             cyanElectric: '#00E5FF',
-            cyanDeep: '#00B8D4',
+            cyanDeep: '#06B6D4',
+            stitchCrimson: '#D92D20',
           },
         },
       },
@@ -48,7 +49,20 @@
       background-size: 42px 42px;
     }
 
-    /* Clean custom scrollbars */
+    /* Subtle crimson baseball-stitch divider */
+    .stitch-divider {
+      height: 2px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #D92D20 0px,
+        #D92D20 8px,
+        transparent 8px,
+        transparent 16px
+      );
+      opacity: 0.65;
+    }
+
+    /* Custom subtle scrollbars */
     ::-webkit-scrollbar {
       width: 8px;
     }
@@ -65,8 +79,7 @@
   </style>
 
   <!-- =====================================================================
-       SNIPCART V3 LOADER (Live Public API Key Configured)
-       Native Snipcart v3 checkout and cart drawer are now active.
+       SNIPCART V3 LOADER (LIVE PUBLIC API KEY CONFIGURED)
   ====================================================================== -->
   <script>
     window.SnipcartSettings = {
@@ -81,89 +94,61 @@
 </head>
 <body class="bg-canvas text-slate-900 font-sans antialiased selection:bg-cyanElectric/25 selection:text-obsidian">
 
-  <!-- Dismissible Status Bar (Shown automatically only when publicApiKey === "YOUR_API_KEY") -->
-  <div id="snipcart-preview-banner" class="hidden bg-obsidian text-slate-200 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4 text-xs">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-block w-2 h-2 rounded-full bg-cyanElectric flex-shrink-0"></span>
-        <p>
-          <span class="font-semibold text-white">Snipcart Ready</span> — Paste your Public API Key in
-          <code class="px-1.5 py-0.5 rounded bg-white/10 text-cyanElectric font-mono text-[11px]">SnipcartSettings</code>
-          to activate live checkout; running in Preview Cart mode.
-        </p>
-      </div>
-      <button
-        id="dismiss-preview-banner-btn"
-        type="button"
-        class="p-1 rounded-md text-slate-400 hover:text-white hover:bg-white/10 transition-colors flex-shrink-0"
-        aria-label="Dismiss status bar"
-      >
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-  </div>
-
   <!-- =====================================================================
-       1. STICKY MINIMALIST NAVIGATION BAR
+       1. STICKY DARK OBSIDIAN HEADER & NAVIGATION
   ====================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
 
-        <!-- Bespoke Geometric Hexagon + Cybernetic Visor Inline SVG Logo -->
+        <!-- Custom Geometric Hexagon + Cybernetic Visor Inline SVG Logo -->
         <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-          <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-obsidian text-white shadow-sm ring-1 ring-white/10 group-hover:ring-cyanElectric/50 transition-all">
+          <div class="relative flex items-center justify-center w-10 h-10 rounded-xl bg-obsidianCard text-white shadow-sm ring-1 ring-white/15 group-hover:ring-cyanElectric/60 transition-all">
             <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Outer Geometric Hexagon -->
               <path d="M20 3L34.7 11.5V28.5L20 37L5.3 28.5V11.5L20 3Z" stroke="#E2E8F0" stroke-width="2" stroke-linejoin="round" />
-              <!-- Upper Brow Facet -->
               <path d="M11 15.2L20 12.2L29 15.2" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Signature Cybernetic Visor Mark -->
               <path d="M9.5 19.2H30.5L28 23.4H12L9.5 19.2Z" fill="#00E5FF" />
-              <!-- Precision Light Streak -->
               <rect x="14.5" y="20.6" width="11" height="1.3" rx="0.65" fill="#FFFFFF" fill-opacity="0.9" />
-              <!-- Lower Chin / Jaw Geometry -->
               <path d="M15.2 28.2L20 31L24.8 28.2" stroke="#64748B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
           <div class="leading-tight">
-            <span class="block font-display font-bold tracking-wider text-sm sm:text-base text-obsidian">ROBOCOP MINIATURES</span>
-            <span class="block text-[10px] tracking-[0.22em] uppercase text-slate-500 font-medium">Precision SLA · LLC</span>
+            <span class="block font-display font-bold tracking-wider text-sm sm:text-base text-white">ROBOCOP MINIATURES</span>
+            <span class="block text-[10px] tracking-[0.22em] uppercase text-slate-400 font-medium">16K SLA Studio · LLC</span>
           </div>
         </a>
 
         <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600" aria-label="Primary Navigation">
-          <a href="#shop" class="hover:text-obsidian transition-colors">Shop</a>
-          <a href="#photo-to-3d" class="hover:text-obsidian transition-colors">Photo-to-3D Studio</a>
-          <a href="#portfolio" class="hover:text-obsidian transition-colors">Portfolio</a>
-          <a href="#business-solutions" class="hover:text-obsidian transition-colors">Business Solutions</a>
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#baseball-miniatures" class="inline-flex items-center gap-1.5 text-white font-semibold hover:text-cyanElectric transition-colors">
+            <span class="w-1.5 h-1.5 rounded-full bg-stitchCrimson"></span>
+            Baseball Figures
+          </a>
+          <a href="#storefront" class="hover:text-white transition-colors">Storefront</a>
+          <a href="#photo-to-3d" class="hover:text-white transition-colors">Photo-to-3D Studio</a>
+          <a href="#portfolio" class="hover:text-white transition-colors">Portfolio</a>
+          <a href="#contact" class="hover:text-white transition-colors">Contact</a>
         </nav>
-        <!-- Right Controls: Snipcart / Preview Cart Button + Mobile Menu -->
+
+        <!-- Right Controls: Live Snipcart Cart Trigger + Mobile Menu -->
         <div class="flex items-center gap-3">
           <button
-            id="header-cart-btn"
             type="button"
-            class="snipcart-checkout relative inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-obsidian text-white text-sm font-medium hover:bg-slate-800 transition-colors shadow-sm"
-            aria-label="Open shopping cart"
+            class="snipcart-checkout relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-medium transition-all shadow-sm"
+            aria-label="Open Snipcart shopping cart"
           >
             <svg class="w-4 h-4 text-cyanElectric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
-            <span id="header-cart-label" class="hidden sm:inline">Cart</span>
-            <span id="header-cart-total" class="snipcart-total-price hidden md:inline text-xs text-slate-300 font-mono">$0.00</span>
-            <span
-              id="header-cart-badge"
-              class="snipcart-items-count inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-cyanElectric text-obsidian text-xs font-bold"
-            >0</span>
+            <span class="hidden sm:inline text-xs font-semibold">Cart</span>
+            <span class="snipcart-total-price hidden md:inline text-xs text-slate-300 font-mono">$0.00</span>
+            <span class="snipcart-items-count inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-cyanElectric text-obsidian text-xs font-bold">0</span>
           </button>
 
           <button
             id="mobile-menu-btn"
             type="button"
-            class="md:hidden p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors"
+            class="md:hidden p-2.5 rounded-xl border border-white/15 text-slate-200 hover:bg-white/10 transition-colors"
             aria-label="Toggle navigation menu"
           >
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -174,119 +159,144 @@
       </div>
     </div>
 
-    <!-- Mobile Dropdown Navigation -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5">
-      <a href="#shop" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Shop</a>
-      <a href="#photo-to-3d" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Photo-to-3D Studio</a>
-      <a href="#portfolio" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Portfolio</a>
-      <a href="#business-solutions" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-100">Business Solutions</a>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian px-4 py-4 space-y-1.5">
+      <a href="#baseball-miniatures" class="mobile-nav-link flex items-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold text-white hover:bg-white/10">
+        <span class="w-2 h-2 rounded-full bg-stitchCrimson"></span>
+        Baseball Figures
+      </a>
+      <a href="#storefront" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white">Storefront</a>
+      <a href="#photo-to-3d" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white">Photo-to-3D Studio</a>
+      <a href="#portfolio" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white">Portfolio</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white">Contact</a>
     </div>
   </header>
 
   <main id="top">
 
     <!-- =====================================================================
-         2. EDITORIAL FULL-BLEED HERO
+         2. HIGH-IMPACT DARK EDITORIAL HERO SECTION
     ====================================================================== -->
     <section class="relative overflow-hidden bg-obsidian text-white bg-precision-grid">
-      <div class="pointer-events-none absolute -top-28 right-0 w-[520px] h-[520px] rounded-full bg-cyanElectric/12 blur-3xl"></div>
-      <div class="pointer-events-none absolute -bottom-32 -left-24 w-[420px] h-[420px] rounded-full bg-cyanElectric/8 blur-3xl"></div>
+      <div class="pointer-events-none absolute -top-28 right-0 w-[520px] h-[520px] rounded-full bg-cyanElectric/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-32 -left-24 w-[440px] h-[440px] rounded-full bg-stitchCrimson/15 blur-3xl"></div>
 
       <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           <!-- Left Editorial Copy -->
           <div class="lg:col-span-7 space-y-7">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium tracking-wide text-cyanElectric">
-              <span class="w-2 h-2 rounded-full bg-cyanElectric animate-pulse"></span>
-              8K ULTRA-FINE SLA RESIN · STUDIO COMMISSION PAINTING
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium tracking-wide text-cyanElectric">
+                <span class="w-2 h-2 rounded-full bg-cyanElectric animate-pulse"></span>
+                16K SLA Ultra-High Resolution
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-stitchCrimson/20 border border-stitchCrimson/45 text-xs font-semibold tracking-wide text-red-200">
+                <svg class="w-3.5 h-3.5 text-stitchCrimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M7.5 6.5c2 2.5 2 8.5 0 11M16.5 6.5c-2 2.5-2 8.5 0 11" stroke-linecap="round" />
+                </svg>
+                Multi-Photo Uploads
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-200">
+                Custom Hand-Painted Finishes
+              </span>
             </div>
 
             <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.07]">
-              Precision SLA Miniatures &amp; Custom 3D Creations
+              From the Diamond to the Tabletop — <span class="text-cyanElectric">16K SLA</span> Custom Miniatures
             </h1>
 
             <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-              From razor-sharp wargaming armies and custom Photo-to-3D sculpts to physical 3D representations for businesses—printed in-house on calibrated 8K SLA resin printers and optionally hand-painted by our studio artists.
+              Transform your child’s best game-day baseball swing, pitching wind-up, or diving catch into a museum-grade 3D action statue (4&quot; to 12&quot;)—alongside our full lineup of 16K SLA wargaming miniatures, Photo-to-3D sculpting, and commercial business 3D models.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#shop"
-                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-cyanElectric text-obsidian font-semibold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyanElectric/20"
+              <button
+                type="button"
+                data-jump-baseball="8in"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-cyanElectric text-obsidian font-bold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyanElectric/20"
               >
-                Shop Catalog
+                Submit Baseball Action Photos
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
-              </a>
+              </button>
               <a
-                href="#photo-to-3d"
+                href="#storefront"
                 class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white font-semibold text-sm hover:bg-white/10 transition-all"
               >
-                Upload Photos for 3D
+                Browse Storefront
               </a>
             </div>
 
             <!-- Studio Precision Metrics -->
             <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10 max-w-xl">
               <div>
-                <p class="font-display text-2xl font-bold text-white">20<span class="text-cyanElectric text-lg">µm</span></p>
-                <p class="text-xs text-slate-400 mt-0.5">Z-Axis Resolution</p>
+                <p class="font-display text-2xl font-bold text-white">4&quot;–12&quot;</p>
+                <p class="text-xs text-slate-400 mt-0.5">Baseball Statue Tiers</p>
               </div>
               <div>
-                <p class="font-display text-2xl font-bold text-white">Photo<span class="text-cyanElectric">→3D</span></p>
-                <p class="text-xs text-slate-400 mt-0.5">Custom Sculpt Proofs</p>
+                <p class="font-display text-2xl font-bold text-white">25 <span class="text-stitchCrimson text-lg">MB</span></p>
+                <p class="text-xs text-slate-400 mt-0.5">Per-Photo Upload Cap</p>
               </div>
               <div>
-                <p class="font-display text-2xl font-bold text-white">100<span class="text-cyanElectric">%</span></p>
-                <p class="text-xs text-slate-400 mt-0.5">Paintable Catalog</p>
+                <p class="font-display text-2xl font-bold text-white">16<span class="text-cyanElectric text-lg">K</span></p>
+                <p class="text-xs text-slate-400 mt-0.5">SLA Resin Precision</p>
               </div>
             </div>
           </div>
 
-          <!-- Right Studio Visual Card -->
+          <!-- Right Studio Showcase Visual -->
           <div class="lg:col-span-5">
             <div class="rounded-2xl border border-white/10 bg-obsidianCard/95 p-6 sm:p-7 shadow-2xl">
               <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
-                <span class="font-mono uppercase tracking-wider text-cyanElectric">SLA_PLATE // 01</span>
-                <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10">8K Tough Resin</span>
+                <span class="font-mono uppercase tracking-wider text-cyanElectric">DIAMOND_SLA // 4&quot;–12&quot;</span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stitchCrimson/20 border border-stitchCrimson/45 text-red-200 font-medium">
+                  <span class="w-1.5 h-1.5 rounded-full bg-stitchCrimson"></span>
+                  Game-Day Photo → 3D
+                </span>
               </div>
 
               <div class="rounded-xl bg-gradient-to-b from-slate-900 to-obsidian border border-white/5 overflow-hidden aspect-[4/3] flex items-center justify-center">
-                <svg viewBox="0 0 360 270" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Precision SLA sculpted cybernetic miniature">
+                <svg viewBox="0 0 360 270" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="Custom 3D youth baseball batter miniature on home plate plinth">
                   <defs>
-                    <radialGradient id="heroAura" cx="50%" cy="45%" r="50%">
-                      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.26" />
-                      <stop offset="100%" stop-color="#0B0D12" stop-opacity="0" />
+                    <radialGradient id="heroDiamondGlow" cx="50%" cy="46%" r="52%">
+                      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.24" />
+                      <stop offset="65%" stop-color="#D92D20" stop-opacity="0.09" />
+                      <stop offset="100%" stop-color="#0B0E14" stop-opacity="0" />
                     </radialGradient>
-                    <linearGradient id="metalResin" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#F1F5F9" />
-                      <stop offset="50%" stop-color="#94A3B8" />
+                    <linearGradient id="resinSculpt" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F8FAFC" />
+                      <stop offset="55%" stop-color="#94A3B8" />
                       <stop offset="100%" stop-color="#475569" />
                     </linearGradient>
                   </defs>
-                  <rect width="360" height="270" fill="url(#heroAura)" />
-                  <ellipse cx="180" cy="222" rx="112" ry="22" fill="none" stroke="#00E5FF" stroke-opacity="0.3" stroke-width="1.2" />
-                  <ellipse cx="180" cy="222" rx="76" ry="14" fill="#1E293B" stroke="#00E5FF" stroke-opacity="0.6" stroke-width="1.4" />
-                  <path d="M126 178L142 132L180 120L218 132L234 178L216 212H144L126 178Z" fill="url(#metalResin)" stroke="#CBD5E1" stroke-width="1.2" />
-                  <path d="M148 138L180 148L212 138L204 198H156L148 138Z" fill="#1E293B" stroke="#475569" stroke-width="1" />
-                  <polygon points="180,152 194,164 180,176 166,164" fill="#00E5FF" />
-                  <path d="M156 88C156 68 204 68 204 88V116L180 128L156 116V88Z" fill="url(#metalResin)" stroke="#F8FAFC" stroke-width="1.2" />
-                  <path d="M157 93H203L198 102H162L157 93Z" fill="#00E5FF" />
-                  <line x1="166" y1="97" x2="194" y2="97" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" />
-                  <line x1="62" y1="142" x2="298" y2="142" stroke="#00E5FF" stroke-width="1.4" stroke-dasharray="4 4" stroke-opacity="0.8" />
-                  <circle cx="62" cy="142" r="3" fill="#00E5FF" />
-                  <circle cx="298" cy="142" r="3" fill="#00E5FF" />
-                  <text x="22" y="38" fill="#64748B" font-family="monospace" font-size="10">Z-RES: 0.020mm</text>
-                  <text x="22" y="52" fill="#00E5FF" font-family="monospace" font-size="10">UV-405nm CURE</text>
-                  <text x="256" y="38" fill="#64748B" font-family="monospace" font-size="10">SCALE 1:24</text>
+                  <rect width="360" height="270" fill="url(#heroDiamondGlow)" />
+                  <path d="M44 48 C82 96, 82 174, 44 222" fill="none" stroke="#D92D20" stroke-width="1.6" stroke-dasharray="5 5" stroke-opacity="0.55" />
+                  <path d="M316 48 C278 96, 278 174, 316 222" fill="none" stroke="#D92D20" stroke-width="1.6" stroke-dasharray="5 5" stroke-opacity="0.55" />
+                  <!-- Home Plate Base -->
+                  <polygon points="122,204 238,204 248,224 180,242 112,224" fill="#1E293B" stroke="#00E5FF" stroke-width="1.4" />
+                  <polygon points="134,208 226,208 232,221 180,234 128,221" fill="#0F172A" stroke="#D92D20" stroke-opacity="0.65" stroke-width="1" />
+                  <!-- Batter Sculpt Silhouette -->
+                  <path d="M164 214 L154 166 L176 154 L196 168 L206 214 L190 214 L180 176 L174 214 Z" fill="url(#resinSculpt)" />
+                  <path d="M150 162 L160 112 L196 112 L202 162 Z" fill="url(#resinSculpt)" stroke="#E2E8F0" stroke-width="1" />
+                  <text x="178" y="144" text-anchor="middle" fill="#0B0E14" font-family="monospace" font-weight="bold" font-size="14">24</text>
+                  <circle cx="178" cy="92" r="18" fill="url(#resinSculpt)" stroke="#F8FAFC" stroke-width="1.1" />
+                  <path d="M160 88 C162 74, 196 74, 198 88 L207 90 L196 95 L162 92 Z" fill="#1E293B" stroke="#00E5FF" stroke-width="1.1" />
+                  <path d="M188 122 L262 66 L269 73 L194 129 Z" fill="#E2E8F0" stroke="#00E5FF" stroke-width="1" />
+                  <line x1="68" y1="138" x2="292" y2="138" stroke="#00E5FF" stroke-width="1.3" stroke-dasharray="4 4" stroke-opacity="0.8" />
+                  <circle cx="68" cy="138" r="3" fill="#00E5FF" />
+                  <circle cx="292" cy="138" r="3" fill="#00E5FF" />
+                  <text x="20" y="30" fill="#94A3B8" font-family="monospace" font-size="10">16K SLA RESIN</text>
+                  <text x="20" y="44" fill="#00E5FF" font-family="monospace" font-size="10">HOME-PLATE BASE</text>
+                  <text x="250" y="30" fill="#FCA5A5" font-family="monospace" font-size="10">TEAM PAINTING</text>
                 </svg>
               </div>
 
               <div class="mt-4 flex items-center justify-between text-xs text-slate-300">
-                <span>Raw SLA Resin or Commission Painted</span>
-                <a href="#portfolio" class="text-cyanElectric hover:underline font-medium">Inspect Gallery →</a>
+                <span>Unpainted from $75 · Hand-Painted from $175</span>
+                <a href="#baseball-miniatures" class="text-cyanElectric hover:underline font-medium">View Size Tiers →</a>
               </div>
             </div>
           </div>
@@ -296,109 +306,201 @@
     </section>
 
     <!-- =====================================================================
-         3. E-COMMERCE STOREFRONT (DEMO / SNIPCART / STRIPE READY)
+         3. DEDICATED YOUTH BASEBALL ACTION MINIATURES SECTION
+            ("From the Diamond to the Shelf")
     ====================================================================== -->
-    <section id="shop" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+    <section id="baseball-miniatures" class="py-20 lg:py-24 bg-white border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Section Header & Category Filter Pills -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanDeep">Direct Storefront</p>
-              <span id="checkout-mode-pill" class="px-2.5 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-600">
-                Mode: Preview Cart
-              </span>
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-stitchCrimson text-xs font-semibold uppercase tracking-wider mb-3">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M7.5 6.5c2 2.5 2 8.5 0 11M16.5 6.5c-2 2.5-2 8.5 0 11" stroke-linecap="round" />
+              </svg>
+              Youth Baseball Action Miniatures
             </div>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-obsidian tracking-tight">
-              Shop SLA Miniatures &amp; 3D Models
+              From the Diamond to the Shelf
             </h2>
-            <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
-              Toggle <span class="font-semibold text-obsidian">Add Painting Commission (+$35)</span> on any product to upgrade from raw 8K SLA resin to a hand-finished tabletop studio paint job.
+            <p class="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+              Preserve your player’s proudest moment in 16K SLA resin. Every figure is custom sculpted from your game-day photos, mounted on an engraved home-plate display base, and available either raw unpainted or hand-painted in exact team colors.
             </p>
           </div>
 
-          <div id="shop-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Shop categories">
-            <button data-category="All" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-obsidian text-white transition-all">All</button>
-            <button data-category="Wargaming" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Wargaming</button>
-            <button data-category="Miniatures" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Miniatures</button>
-            <button data-category="Business 3D" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Business 3D</button>
-            <button data-category="Terrain" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Terrain</button>
-          </div>
+          <button
+            type="button"
+            data-jump-baseball="8in"
+            class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-obsidian text-white text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm whitespace-nowrap"
+          >
+            Upload Game-Day Photos
+            <svg class="w-4 h-4 text-cyanElectric" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
         </div>
 
-        <!-- Dynamic Product Grid -->
-        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <!-- Populated from SITE_CONFIG.PRODUCTS or ./products.json -->
+        <!-- Subtle Crimson Baseball Stitch Divider -->
+        <div class="stitch-divider w-full mb-12"></div>
+
+        <!-- 3-Step Parent Workflow Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <article class="rounded-2xl border border-slate-200 bg-canvas p-7 hover:border-cyanDeep/60 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-obsidian text-cyanElectric font-display font-bold text-sm">01</span>
+              <span class="px-2.5 py-1 rounded-full bg-red-50 text-stitchCrimson text-[11px] font-semibold">Up to 7.5 MB Total</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-obsidian mb-2">Upload Game-Day Action Photos</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Submit up to three photos (JPG, PNG, WEBP, or HEIC; 7.5 MB total) of a batting swing, pitching wind-up, fielding play, or dugout pose.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-canvas p-7 hover:border-cyanDeep/60 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-obsidian text-cyanElectric font-display font-bold text-sm">02</span>
+              <span class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyanDeep text-[11px] font-semibold">16K SLA Print</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-obsidian mb-2">Custom 3D Digital Sculpt &amp; 16K SLA Print</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Our studio digitally sculpts your player’s exact stance, uniform, bat, and glove, sends a 3D proof for approval, and prints in ultra-crisp 16K SLA resin.
+            </p>
+          </article>
+
+          <article class="rounded-2xl border border-slate-200 bg-canvas p-7 hover:border-cyanDeep/60 transition-all">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-obsidian text-cyanElectric font-display font-bold text-sm">03</span>
+              <span class="px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-700 text-[11px] font-semibold">Protective Shipping</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-obsidian mb-2">Optional Hand-Painted Team Uniform Finish</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Order unpainted raw resin or upgrade to a full studio hand-painted finish matching team colors, pinstripes, and jersey number, shipped in protective foam packaging.
+            </p>
+          </article>
+        </div>
+
+        <!-- 5-Tier Baseball Size & Pricing Cards -->
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-obsidian">Youth Baseball Size &amp; Pricing Tiers</h3>
+            <p class="text-sm text-slate-600">All hand-painted commissions include full team uniform detailing (minimum +$100).</p>
+          </div>
+          <span class="text-xs font-mono text-slate-500">Home-Plate Display Base Included</span>
+        </div>
+
+        <div id="baseball-tiers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+          <!-- Populated dynamically from BASEBALL_TIERS -->
+        </div>
+
+        <!-- Travel Ball Teams & League End-of-Season Bulk Packs Callout -->
+        <div class="rounded-2xl bg-obsidian text-white p-6 sm:p-8 border border-slate-800 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-300">
+              <span class="w-2 h-2 rounded-full bg-stitchCrimson"></span>
+              Travel Ball Teams &amp; League End-of-Season Bulk Packs
+            </div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-white">
+              Custom Trophies for Your Entire Roster or Championship Team
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Coaches and team parents: replace generic trophies with custom 4&quot; or 6&quot; action figures for every player on the roster. Contact us for multi-player team discounts and coordinated season-banquet delivery.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-jump-baseball="6in"
+              class="px-5 py-3 rounded-xl bg-cyanElectric text-obsidian text-sm font-bold hover:bg-cyan-300 transition-colors whitespace-nowrap"
+            >
+              Request Team Pack Quote →
+            </button>
+          </div>
         </div>
 
       </div>
     </section>
 
     <!-- =====================================================================
-         4. NETLIFY FORMS PHOTO-TO-3D UPLOAD STUDIO
+         4. STOREFRONT CATALOG (11 EXACT ACTIVE PRODUCTS + SNIPCART V3)
     ====================================================================== -->
-    <section id="photo-to-3d" class="py-20 lg:py-28 bg-canvas">
+    <section id="storefront" class="py-20 lg:py-28 bg-canvas border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanDeep mb-2">Direct Storefront</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-obsidian tracking-tight">
+              Shop Custom Figures, Miniatures &amp; 3D Models
+            </h2>
+            <p class="mt-2 text-slate-600 text-sm sm:text-base max-w-2xl">
+              Toggle <span class="font-semibold text-obsidian">Unpainted vs. Hand-Painted</span> on any eligible item to see live pricing and add directly to your Snipcart checkout.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="shop-filters" class="flex flex-wrap gap-2" role="tablist" aria-label="Storefront categories">
+            <button data-category="All" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-obsidian text-white transition-all">All</button>
+            <button data-category="Baseball Miniatures" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Baseball Miniatures</button>
+            <button data-category="Miniatures" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Miniatures</button>
+            <button data-category="Wargaming Needs" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Wargaming Needs</button>
+            <button data-category="Photo-to-3D" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Photo-to-3D</button>
+            <button data-category="Business Solutions" class="shop-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Business Solutions</button>
+          </div>
+        </div>
+
+        <!-- Dynamic 11-Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated from SITE_CONFIG.PRODUCTS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. PHOTO-TO-3D ACTION STUDIO (NETLIFY FORMS)
+    ====================================================================== -->
+    <section id="photo-to-3d" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-          <!-- Left Column: Process Overview -->
-          <div class="lg:col-span-5 space-y-8">
+          <!-- Left Column: Studio Guide -->
+          <div class="lg:col-span-5 space-y-7">
             <div>
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanDeep mb-3">Photo-to-3D Studio</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanDeep mb-2">Photo-to-3D Action Studio</p>
               <h2 class="font-display text-3xl sm:text-4xl font-bold text-obsidian tracking-tight">
-                Upload Your Photos. Receive a Custom 3D Creation.
+                Upload Action Photos. We Sculpt &amp; Print in 16K.
               </h2>
               <p class="mt-4 text-slate-600 leading-relaxed">
-                Share up to three reference angles of a person, pet, tabletop hero, or commercial product. We digitally sculpt a 3D mesh, send a render proof for your approval, and print it in crisp 8K SLA resin.
+                Submit up to three photos (<strong class="text-obsidian">up to 7.5 MB total</strong>) from your phone or DSLR. We’ll review your angles, confirm your quote, and send a 3D digital sculpt proof before printing.
               </p>
             </div>
 
-            <div class="space-y-6">
-              <div class="flex gap-4">
-                <div class="flex-shrink-0 w-9 h-9 rounded-full bg-obsidian text-cyanElectric font-display font-bold text-sm flex items-center justify-center">01</div>
-                <div>
-                  <h3 class="font-display font-bold text-obsidian">Upload 1–3 Reference Angles</h3>
-                  <p class="text-sm text-slate-600 mt-1">A clear front-facing photo is required; optional side and detail shots help us capture likeness and accessories accurately.</p>
-                </div>
+            <div class="rounded-2xl bg-obsidian text-white p-6 border border-slate-800 space-y-3">
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-red-300">
+                <span class="w-2 h-2 rounded-full bg-stitchCrimson"></span>
+                Tips for the Best Baseball Action Sculpt
               </div>
-
-              <div class="flex gap-4">
-                <div class="flex-shrink-0 w-9 h-9 rounded-full bg-obsidian text-cyanElectric font-display font-bold text-sm flex items-center justify-center">02</div>
-                <div>
-                  <h3 class="font-display font-bold text-obsidian">Digital 3D Proof Review</h3>
-                  <p class="text-sm text-slate-600 mt-1">We email a 360° digital sculpt preview within 2–4 business days so you can request adjustments before printing.</p>
-                </div>
-              </div>
-
-              <div class="flex gap-4">
-                <div class="flex-shrink-0 w-9 h-9 rounded-full bg-obsidian text-cyanElectric font-display font-bold text-sm flex items-center justify-center">03</div>
-                <div>
-                  <h3 class="font-display font-bold text-obsidian">8K SLA Print &amp; Optional Paint</h3>
-                  <p class="text-sm text-slate-600 mt-1">Printed, washed, UV-cured, and optionally finished with Pro Painted Commission artistry and matte protective seal.</p>
-                </div>
-              </div>
+              <ul class="text-sm text-slate-300 space-y-2 list-disc list-inside">
+                <li>Upload one full-body action photo showing the batting, pitching, or fielding pose.</li>
+                <li>Add a second close-up photo of the face/helmet if the action shot is zoomed in.</li>
+                <li>Include jersey number and team uniform colors for exact hand-painted matching.</li>
+              </ul>
             </div>
 
-            <!-- Painting Commission Tiers Mini-Card -->
-            <div class="rounded-2xl bg-obsidian text-white p-6 border border-slate-800 space-y-3">
-              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanElectric">Commission Painting Available</p>
-              <p class="text-sm text-slate-300 leading-relaxed">
-                Every Photo-to-3D print, wargaming squad, or business display model can be upgraded with airbrushed and hand-detailed studio painting.
+            <div class="rounded-2xl bg-canvas border border-slate-200 p-6 space-y-2">
+              <h3 class="font-display font-bold text-obsidian text-sm">Supported High-Res Formats</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                JPG, PNG, WEBP, and iPhone HEIC files up to <span class="font-semibold text-obsidian">7.5 MB combined</span>. Resize large photos before uploading. See file sizes and dimensions before you submit.
               </p>
             </div>
           </div>
 
           <!-- Right Column: Production-Ready Netlify Form -->
           <div class="lg:col-span-7">
-            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-6 sm:p-8 lg:p-10">
+            <div class="bg-canvas rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 lg:p-10">
 
-              <!--
-                NETLIFY FORMS DEPLOYMENT NOTE:
-                Keep name="photo-to-3d-quote", data-netlify="true", netlify-honeypot="bot-field",
-                enctype="multipart/form-data", and the hidden form-name input so Netlify's
-                build bot detects this form and its 3 file inputs automatically on deploy.
-              -->
               <form
                 id="photo-to-3d-form"
                 name="photo-to-3d-quote"
@@ -410,233 +512,267 @@
                 novalidate
               >
                 <input type="hidden" name="form-name" value="photo-to-3d-quote" />
-                <input type="hidden" id="estimated-quote-input" name="estimated_price" value="$85 – $115" />
+                <input type="hidden" id="estimated-price-input" name="estimated_price" value="$150.00" />
+                <p class="hidden"><label>Leave blank: <input name="bot-field" /></label></p>
 
-                <!-- Honeypot Anti-Spam Field -->
-                <p class="hidden">
-                  <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
-                </p>
-
-                <!-- Upload Header + Sample Preview Button -->
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <h3 class="font-display text-lg font-bold text-obsidian">Reference Photo Uploads</h3>
-                    <p class="text-xs text-slate-500">1 file per slot · Max 8 MB combined total for instant web submission</p>
-                  </div>
-                  <button
-                    id="load-sample-preview-btn"
-                    type="button"
-                    class="px-3.5 py-1.5 rounded-lg bg-cyanElectric/15 text-obsidian text-xs font-semibold hover:bg-cyanElectric/25 transition-colors border border-cyanElectric/40"
+                <!-- Project Type Dropdown -->
+                <div>
+                  <label for="project-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Project Type <span class="text-stitchCrimson">*</span>
+                  </label>
+                  <select
+                    id="project-type"
+                    name="project_type"
+                    class="w-full rounded-xl border-2 border-cyanDeep/50 bg-white px-3.5 py-3 text-sm font-semibold text-obsidian focus:border-cyanDeep focus:outline-none"
                   >
-                    Try Sample Photo
-                  </button>
+                    <option value="Youth Baseball Action Figure" selected>Youth Baseball Action Figure</option>
+                    <option value="Custom Portrait / Family Figure">Custom Portrait / Family Figure</option>
+                    <option value="Custom Hero / Pet Bust">Custom Hero / Pet Bust</option>
+                    <option value="Commercial / Business Prototype">Commercial / Business Prototype</option>
+                  </select>
                 </div>
 
-                <!-- 3 Separate Single-File Dropzones (Netlify Forms 1-file-per-input compliant) -->
+                <!-- Conditional Baseball Player Details Panel -->
+                <div id="baseball-details-panel" class="rounded-xl bg-white border border-red-200 p-4 sm:p-5 space-y-4">
+                  <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-stitchCrimson"></span>
+                      <h3 class="font-display text-sm font-bold text-obsidian">Baseball Player Details</h3>
+                    </div>
+                    <span class="text-[11px] font-medium text-stitchCrimson">Home-Plate Base Included</span>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="player-name" class="block text-xs font-semibold text-slate-600 mb-1">Player Name / Base Engraving</label>
+                      <input
+                        id="player-name"
+                        name="player_name"
+                        type="text"
+                        placeholder="e.g., Mason R. · 2026 All-Stars"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label for="jersey-number" class="block text-xs font-semibold text-slate-600 mb-1">Jersey Number</label>
+                      <input
+                        id="jersey-number"
+                        name="jersey_number"
+                        type="text"
+                        placeholder="e.g., #24"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                      <label for="team-colors" class="block text-xs font-semibold text-slate-600 mb-1">Team Colors &amp; Uniform Notes</label>
+                      <input
+                        id="team-colors"
+                        name="team_colors"
+                        type="text"
+                        placeholder="e.g., Navy jersey, crimson pinstripes, white pants"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:outline-none"
+                      />
+                    </div>
+                    <div>
+                      <label for="action-pose-type" class="block text-xs font-semibold text-slate-600 mb-1">Action Pose Type</label>
+                      <select
+                        id="action-pose-type"
+                        name="action_pose_type"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-obsidian focus:border-cyanDeep focus:outline-none"
+                      >
+                        <option value="At Bat / Swing">At Bat / Swing</option>
+                        <option value="Pitching Wind-Up">Pitching Wind-Up</option>
+                        <option value="Fielding / Catching">Fielding / Catching</option>
+                        <option value="Sliding / Base Running">Sliding / Base Running</option>
+                        <option value="Trophy Pose">Trophy Pose</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Size & Finish Selector with Live Price Estimator -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="figure-size" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Figure Size</label>
+                    <select
+                      id="figure-size"
+                      name="figure_size"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-obsidian focus:border-cyanDeep focus:outline-none"
+                    >
+                      <option value="4in">4&quot; Figure ($75 Raw / $175 Hand-Painted)</option>
+                      <option value="6in">6&quot; Figure ($100 Raw / $200 Hand-Painted)</option>
+                      <option value="8in" selected>8&quot; Figure ($150 Raw / $275 Hand-Painted)</option>
+                      <option value="10in">10&quot; Figure ($175 Raw / $325 Hand-Painted)</option>
+                      <option value="12in">12&quot; Figure ($250 Raw / $400 Hand-Painted)</option>
+                      <option value="100mm-bust">100mm Display Bust ($85 Raw / $185 Hand-Painted)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Finish Option</span>
+                    <div class="grid grid-cols-2 gap-2">
+                      <label class="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 cursor-pointer text-xs font-semibold text-obsidian has-[:checked]:border-cyanDeep has-[:checked]:bg-cyan-50">
+                        <input type="radio" name="finish_option" value="Raw 16K SLA Unpainted" checked class="accent-cyanDeep" />
+                        <span>Raw Unpainted</span>
+                      </label>
+                      <label class="flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 cursor-pointer text-xs font-semibold text-obsidian has-[:checked]:border-stitchCrimson has-[:checked]:bg-red-50">
+                        <input type="radio" name="finish_option" value="Full Hand-Painted Finish" class="accent-stitchCrimson" />
+                        <span>Hand-Painted</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3 Photo Upload Slots -->
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between">
+                    <h3 class="font-display text-base font-bold text-obsidian">Reference Photos (Up to 7.5 MB Total)</h3>
+                    <span class="text-[11px] font-mono text-slate-500">JPG · PNG · WEBP · HEIC</span>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Slot 1 -->
+                    <div class="space-y-1">
+                      <label class="block text-xs font-semibold text-slate-700">1. Primary Action <span class="text-stitchCrimson">*</span></label>
+                      <div data-slot="1" class="upload-dropzone relative rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-cyanDeep hover:bg-cyan-50/30 transition-all p-3 text-center cursor-pointer min-h-[168px] flex flex-col items-center justify-center">
+                        <input id="photo-1" name="photo_1" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" required class="hidden" />
+                        <div id="empty-1" class="space-y-1.5">
+                          <div class="mx-auto w-9 h-9 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-500">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                            </svg>
+                          </div>
+                          <p class="text-xs font-semibold text-slate-700">Drop or Browse</p>
+                          <p class="text-[11px] text-slate-400">7.5 MB combined limit</p>
+                        </div>
+                        <div id="preview-1" class="hidden w-full space-y-1.5">
+                          <img id="img-1" src="" alt="Primary photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-slate-50" />
+                          <div class="flex items-center justify-between gap-1 text-left">
+                            <div class="min-w-0">
+                              <p id="name-1" class="text-[11px] font-semibold text-slate-800 truncate"></p>
+                              <p id="meta-1" class="text-[10px] text-slate-500 font-mono"></p>
+                            </div>
+                            <button type="button" data-clear-slot="1" class="text-[11px] font-semibold text-stitchCrimson hover:underline px-1">Remove</button>
+                          </div>
+                        </div>
+                      </div>
+                      <p id="error-1" class="hidden text-[11px] font-semibold text-stitchCrimson"></p>
+                    </div>
+
+                    <!-- Slot 2 -->
+                    <div class="space-y-1">
+                      <label class="block text-xs font-semibold text-slate-700">2. Close-Up / Side <span class="text-slate-400 font-normal">(Opt.)</span></label>
+                      <div data-slot="2" class="upload-dropzone relative rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-cyanDeep hover:bg-cyan-50/30 transition-all p-3 text-center cursor-pointer min-h-[168px] flex flex-col items-center justify-center">
+                        <input id="photo-2" name="photo_2" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" class="hidden" />
+                        <div id="empty-2" class="space-y-1.5">
+                          <div class="mx-auto w-9 h-9 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                          </div>
+                          <p class="text-xs font-medium text-slate-600">Add 2nd Angle</p>
+                          <p class="text-[11px] text-slate-400">7.5 MB combined limit</p>
+                        </div>
+                        <div id="preview-2" class="hidden w-full space-y-1.5">
+                          <img id="img-2" src="" alt="Secondary photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-slate-50" />
+                          <div class="flex items-center justify-between gap-1 text-left">
+                            <div class="min-w-0">
+                              <p id="name-2" class="text-[11px] font-semibold text-slate-800 truncate"></p>
+                              <p id="meta-2" class="text-[10px] text-slate-500 font-mono"></p>
+                            </div>
+                            <button type="button" data-clear-slot="2" class="text-[11px] font-semibold text-stitchCrimson hover:underline px-1">Remove</button>
+                          </div>
+                        </div>
+                      </div>
+                      <p id="error-2" class="hidden text-[11px] font-semibold text-stitchCrimson"></p>
+                    </div>
+
+                    <!-- Slot 3 -->
+                    <div class="space-y-1">
+                      <label class="block text-xs font-semibold text-slate-700">3. Uniform / Detail <span class="text-slate-400 font-normal">(Opt.)</span></label>
+                      <div data-slot="3" class="upload-dropzone relative rounded-xl border-2 border-dashed border-slate-300 bg-white hover:border-cyanDeep hover:bg-cyan-50/30 transition-all p-3 text-center cursor-pointer min-h-[168px] flex flex-col items-center justify-center">
+                        <input id="photo-3" name="photo_3" type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" class="hidden" />
+                        <div id="empty-3" class="space-y-1.5">
+                          <div class="mx-auto w-9 h-9 rounded-full bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                          </div>
+                          <p class="text-xs font-medium text-slate-600">Add Detail Shot</p>
+                          <p class="text-[11px] text-slate-400">7.5 MB combined limit</p>
+                        </div>
+                        <div id="preview-3" class="hidden w-full space-y-1.5">
+                          <img id="img-3" src="" alt="Detail photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-slate-50" />
+                          <div class="flex items-center justify-between gap-1 text-left">
+                            <div class="min-w-0">
+                              <p id="name-3" class="text-[11px] font-semibold text-slate-800 truncate"></p>
+                              <p id="meta-3" class="text-[10px] text-slate-500 font-mono"></p>
+                            </div>
+                            <button type="button" data-clear-slot="3" class="text-[11px] font-semibold text-stitchCrimson hover:underline px-1">Remove</button>
+                          </div>
+                        </div>
+                      </div>
+                      <p id="error-3" class="hidden text-[11px] font-semibold text-stitchCrimson"></p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Customer Contact Fields -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-
-                  <!-- Slot 1: Primary / Front Photo (Required) -->
-                  <div class="space-y-1.5">
-                    <label class="block text-xs font-semibold text-slate-700">
-                      1. Primary / Front <span class="text-cyanDeep">*</span>
-                    </label>
-                    <div
-                      data-slot="front"
-                      class="upload-dropzone relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:border-cyanDeep hover:bg-cyan-50/30 transition-all p-3.5 text-center cursor-pointer min-h-[156px] flex flex-col items-center justify-center"
-                    >
-                      <input
-                        id="photo-front"
-                        name="photo_front"
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        required
-                        class="hidden"
-                      />
-                      <div id="empty-front" class="space-y-1.5">
-                        <div class="mx-auto w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500">
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                          </svg>
-                        </div>
-                        <p class="text-xs font-semibold text-slate-700">Drop or Browse</p>
-                        <p class="text-[11px] text-slate-400">Required</p>
-                      </div>
-                      <div id="preview-front" class="hidden w-full space-y-2">
-                        <img id="img-front" src="" alt="Front photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-white" />
-                        <div class="flex items-center justify-between gap-1 text-left">
-                          <div class="min-w-0">
-                            <p id="name-front" class="text-[11px] font-semibold text-slate-800 truncate"></p>
-                            <p id="size-front" class="text-[10px] text-slate-500"></p>
-                          </div>
-                          <button type="button" data-clear-slot="front" class="text-[11px] font-semibold text-rose-600 hover:underline px-1">Remove</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Slot 2: Side / Profile Photo (Optional) -->
-                  <div class="space-y-1.5">
-                    <label class="block text-xs font-semibold text-slate-700">
-                      2. Side / Profile <span class="text-slate-400 font-normal">(Opt.)</span>
-                    </label>
-                    <div
-                      data-slot="side"
-                      class="upload-dropzone relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:border-cyanDeep hover:bg-cyan-50/30 transition-all p-3.5 text-center cursor-pointer min-h-[156px] flex flex-col items-center justify-center"
-                    >
-                      <input
-                        id="photo-side"
-                        name="photo_side"
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        class="hidden"
-                      />
-                      <div id="empty-side" class="space-y-1.5">
-                        <div class="mx-auto w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400">
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                          </svg>
-                        </div>
-                        <p class="text-xs font-medium text-slate-600">Add Side View</p>
-                        <p class="text-[11px] text-slate-400">JPG, PNG, WEBP</p>
-                      </div>
-                      <div id="preview-side" class="hidden w-full space-y-2">
-                        <img id="img-side" src="" alt="Side photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-white" />
-                        <div class="flex items-center justify-between gap-1 text-left">
-                          <div class="min-w-0">
-                            <p id="name-side" class="text-[11px] font-semibold text-slate-800 truncate"></p>
-                            <p id="size-side" class="text-[10px] text-slate-500"></p>
-                          </div>
-                          <button type="button" data-clear-slot="side" class="text-[11px] font-semibold text-rose-600 hover:underline px-1">Remove</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Slot 3: Detail / Back Reference (Optional) -->
-                  <div class="space-y-1.5">
-                    <label class="block text-xs font-semibold text-slate-700">
-                      3. Detail / Back <span class="text-slate-400 font-normal">(Opt.)</span>
-                    </label>
-                    <div
-                      data-slot="extra"
-                      class="upload-dropzone relative rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 hover:border-cyanDeep hover:bg-cyan-50/30 transition-all p-3.5 text-center cursor-pointer min-h-[156px] flex flex-col items-center justify-center"
-                    >
-                      <input
-                        id="photo-extra"
-                        name="photo_extra"
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        class="hidden"
-                      />
-                      <div id="empty-extra" class="space-y-1.5">
-                        <div class="mx-auto w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-400">
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                          </svg>
-                        </div>
-                        <p class="text-xs font-medium text-slate-600">Add Detail View</p>
-                        <p class="text-[11px] text-slate-400">JPG, PNG, WEBP</p>
-                      </div>
-                      <div id="preview-extra" class="hidden w-full space-y-2">
-                        <img id="img-extra" src="" alt="Detail photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-white" />
-                        <div class="flex items-center justify-between gap-1 text-left">
-                          <div class="min-w-0">
-                            <p id="name-extra" class="text-[11px] font-semibold text-slate-800 truncate"></p>
-                            <p id="size-extra" class="text-[10px] text-slate-500"></p>
-                          </div>
-                          <button type="button" data-clear-slot="extra" class="text-[11px] font-semibold text-rose-600 hover:underline px-1">Remove</button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Live Combined 8 MB Upload Cap Progress Meter -->
-                <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2">
-                  <div class="flex items-center justify-between text-xs">
-                    <span class="font-medium text-slate-700">Combined Upload Size</span>
-                    <span id="upload-size-label" class="font-mono font-semibold text-slate-700">0.00 MB / 8.00 MB</span>
-                  </div>
-                  <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-                    <div id="upload-size-bar" class="h-full bg-cyanDeep rounded-full transition-all duration-300" style="width: 0%;"></div>
-                  </div>
-                  <p id="upload-size-warning" class="hidden text-xs font-medium text-amber-700">
-                    Approaching the 8 MB upload limit. Please compress large images if submission fails.
-                  </p>
-                </div>
-
-                <!-- Project Options -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="target-scale" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Target Scale</label>
-                    <select
-                      id="target-scale"
-                      name="target_scale"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-obsidian focus:border-cyanDeep focus:ring-2 focus:ring-cyanElectric/25 focus:outline-none"
-                    >
-                      <option value="32mm Tabletop">32mm Tabletop</option>
-                      <option value="75mm Collector" selected>75mm Collector</option>
-                      <option value="150mm Display Bust">150mm Display Bust</option>
-                      <option value="Custom Business Prototype">Custom Business Prototype</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="finish-option" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Finish</label>
-                    <select
-                      id="finish-option"
-                      name="finish_option"
-                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-obsidian focus:border-cyanDeep focus:ring-2 focus:ring-cyanElectric/25 focus:outline-none"
-                    >
-                      <option value="Raw SLA Print">Raw SLA Print</option>
-                      <option value="Pro Painted Commission">Pro Painted Commission (+$55)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Customer Contact -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Your Name <span class="text-cyanDeep">*</span></label>
+                    <label for="customer-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Name <span class="text-stitchCrimson">*</span></label>
                     <input
                       id="customer-name"
                       name="customer_name"
                       type="text"
                       required
                       placeholder="Jordan Vance"
-                      class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:ring-2 focus:ring-cyanElectric/25 focus:outline-none"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label for="customer-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Email Address <span class="text-cyanDeep">*</span></label>
+                    <label for="customer-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Email <span class="text-stitchCrimson">*</span></label>
                     <input
                       id="customer-email"
                       name="customer_email"
                       type="email"
                       required
                       placeholder="jordan@example.com"
-                      class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:ring-2 focus:ring-cyanElectric/25 focus:outline-none"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="customer-phone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Phone <span class="text-slate-400 font-normal">(Opt.)</span></label>
+                    <input
+                      id="customer-phone"
+                      name="customer_phone"
+                      type="tel"
+                      placeholder="(555) 123-4567"
+                      class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label for="project-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Project Notes &amp; Painting Preferences</label>
+                  <label for="additional-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Additional Notes</label>
                   <textarea
-                    id="project-notes"
-                    name="project_notes"
+                    id="additional-notes"
+                    name="additional_notes"
                     rows="3"
-                    placeholder="Describe pose, base inscription, color palette, or business branding details..."
-                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:ring-2 focus:ring-cyanElectric/25 focus:outline-none"
+                    placeholder="Share bat/glove details, tournament gift deadline, or team bulk quantity..."
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-obsidian placeholder:text-slate-400 focus:border-cyanDeep focus:outline-none"
                   ></textarea>
                 </div>
 
-                <!-- Live Dynamic Price Range Estimator & Submit -->
+                <!-- Live Price Estimator Bar & Submit -->
                 <div class="rounded-xl bg-obsidian text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
-                    <p class="text-[11px] uppercase tracking-wider text-slate-400">Estimated Project Range</p>
-                    <p id="live-estimate-display" class="font-display text-2xl font-bold text-cyanElectric mt-0.5">$85 – $115</p>
-                    <p id="live-estimate-note" class="text-xs text-slate-300 mt-0.5">Includes digital 3D sculpt proof + 8K SLA print</p>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400">Real-Time Estimated Total</p>
+                    <p id="live-estimate-display" class="font-display text-2xl font-bold text-cyanElectric mt-0.5">$150.00</p>
+                    <p id="live-estimate-note" class="text-xs text-slate-300 mt-0.5">8&quot; Figure · Raw 16K SLA Unpainted</p>
                   </div>
                   <button
                     id="photo-submit-btn"
@@ -647,10 +783,10 @@
                   </button>
                 </div>
 
-                <p id="photo-form-error" class="hidden text-xs font-medium text-rose-600"></p>
+                <p id="photo-form-error" class="hidden text-xs font-semibold text-stitchCrimson"></p>
               </form>
 
-              <!-- Submission Confirmation Panel -->
+              <!-- Confirmation Panel -->
               <div id="photo-confirmation-panel" class="hidden text-center py-10 space-y-5">
                 <div class="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                   <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -662,16 +798,16 @@
                   <h3 class="font-display text-2xl font-bold text-obsidian mt-1">Your Photo-to-3D Request Is Queued!</h3>
                   <p id="photo-confirmation-text" class="text-sm text-slate-600 mt-2 max-w-md mx-auto"></p>
                 </div>
-                <div class="inline-block rounded-xl bg-slate-100 px-4 py-2 text-xs font-mono text-slate-700">
+                <div class="inline-block rounded-xl bg-white border border-slate-200 px-4 py-2 text-xs font-mono text-slate-700">
                   Reference ID: <span id="photo-confirmation-ref" class="font-bold text-obsidian">RCM-3D-0000</span>
                 </div>
                 <div>
                   <button
                     id="photo-reset-btn"
                     type="button"
-                    class="px-5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
+                    class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors"
                   >
-                    Start Another Upload
+                    Submit Another Request
                   </button>
                 </div>
               </div>
@@ -684,103 +820,34 @@
     </section>
 
     <!-- =====================================================================
-         5. FILTERABLE PORTFOLIO GALLERY + LIGHTBOX
+         6. FILTERABLE PORTFOLIO GALLERY
     ====================================================================== -->
-    <section id="portfolio" class="py-20 lg:py-28 bg-white border-t border-slate-200/80">
+    <section id="portfolio" class="py-20 lg:py-28 bg-canvas">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanDeep mb-3">Selected Studio Works</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanDeep mb-2">Studio Archive</p>
             <h2 class="font-display text-3xl sm:text-4xl font-bold text-obsidian tracking-tight">
               Portfolio Showcase
             </h2>
             <p class="mt-2 text-slate-600 text-sm sm:text-base">
-              Click any piece to inspect resin material, finish grade, and print specifications.
+              Explore recent Youth Baseball statues, hand-painted commissions, raw 16K SLA prints, Photo-to-3D keepsakes, and B2B models.
             </p>
           </div>
 
           <div id="portfolio-filters" class="flex flex-wrap gap-2">
             <button data-filter="All" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-obsidian text-white transition-all">All</button>
-            <button data-filter="Painted Commissions" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Painted Commissions</button>
-            <button data-filter="Raw SLA Prints" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Raw SLA Prints</button>
-            <button data-filter="Photo-to-3D Busts" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Photo-to-3D Busts</button>
-            <button data-filter="Business Models" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">Business Models</button>
+            <button data-filter="Baseball Figures" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Baseball Figures</button>
+            <button data-filter="Painted Commissions" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Painted Commissions</button>
+            <button data-filter="Raw SLA Prints" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Raw SLA Prints</button>
+            <button data-filter="Photo-to-3D" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Photo-to-3D</button>
+            <button data-filter="Business 3D Models" class="portfolio-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all">Business 3D Models</button>
           </div>
         </div>
 
-        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <!-- Populated from SITE_CONFIG.PORTFOLIO -->
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         6. BUSINESS 3D SOLUTIONS HIGHLIGHT SECTION
-    ====================================================================== -->
-    <section id="business-solutions" class="py-20 lg:py-28 bg-obsidian text-white bg-precision-grid border-t border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        <div class="max-w-2xl mb-14">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyanElectric mb-3">B2B &amp; Commercial 3D</p>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-            Tangible 3D Representations for Modern Businesses
-          </h2>
-          <p class="mt-4 text-slate-300 text-base leading-relaxed">
-            Turn CAD concepts, architectural blueprints, or product photography into crisp, presentation-ready physical models for investor pitches, trade-show booths, and client showrooms.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article class="rounded-2xl bg-obsidianCard border border-white/10 p-7 hover:border-cyanElectric/40 transition-all">
-            <div class="w-11 h-11 rounded-xl bg-cyanElectric/10 text-cyanElectric flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-              </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Architectural Scale Models</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              High-accuracy residential, commercial, and site massing models printed in smooth matte resin with removable floorplates and custom display plinths.
-            </p>
-          </article>
-
-          <article class="rounded-2xl bg-obsidianCard border border-white/10 p-7 hover:border-cyanElectric/40 transition-all">
-            <div class="w-11 h-11 rounded-xl bg-cyanElectric/10 text-cyanElectric flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
-              </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Product Prototypes &amp; Fit-Checks</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Validate ergonomics, enclosures, and assemblies quickly using tough engineering resins at ±0.05mm tolerance before committing to tooling.
-            </p>
-          </article>
-
-          <article class="rounded-2xl bg-obsidianCard border border-white/10 p-7 hover:border-cyanElectric/40 transition-all">
-            <div class="w-11 h-11 rounded-xl bg-cyanElectric/10 text-cyanElectric flex items-center justify-center mb-5">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-              </svg>
-            </div>
-            <h3 class="font-display text-lg font-bold text-white mb-2">Branded 3D Displays &amp; Awards</h3>
-            <p class="text-sm text-slate-400 leading-relaxed">
-              Custom mascot figurines, executive awards, and painted trade-show centerpieces finished in your exact brand colors.
-            </p>
-          </article>
-        </div>
-
-        <div class="mt-10 rounded-2xl bg-white/5 border border-white/10 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <h3 class="font-display text-xl font-bold text-white">Have a commercial project or bulk print run?</h3>
-            <p class="text-sm text-slate-300 mt-1">Select "Custom Business Prototype" in our intake studio or email us your reference photos and specs.</p>
-          </div>
-          <a
-            href="#photo-to-3d"
-            class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-cyanElectric text-obsidian text-sm font-bold hover:bg-cyan-300 transition-colors whitespace-nowrap"
-          >
-            Start Business Quote →
-          </a>
         </div>
 
       </div>
@@ -789,10 +856,10 @@
   </main>
 
   <!-- =====================================================================
-       7. CLEAN EDITORIAL FOOTER
+       8. CLEAN OBSIDIAN FOOTER & CONTACT SECTION
   ====================================================================== -->
-  <footer class="bg-obsidian text-slate-300 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <footer id="contact" class="bg-obsidian text-slate-300 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
         <div class="space-y-4">
@@ -806,35 +873,35 @@
             <span class="font-display font-bold tracking-wider text-white text-sm">ROBOCOP MINIATURES, LLC</span>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed">
-            Precision 8K SLA printing, Photo-to-3D sculpting, tabletop wargaming miniatures, business 3D models, and full studio commission painting.
+            Custom 16K SLA Youth Baseball Action Figures, tabletop wargaming miniatures, Photo-to-3D keepsakes, and precision commercial 3D models.
           </p>
         </div>
 
         <div>
-          <h4 class="font-display text-xs font-bold text-white uppercase tracking-wider mb-4">Navigation</h4>
+          <h4 class="font-display text-xs font-bold text-white uppercase tracking-wider mb-4">Quick Links</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="#shop" class="hover:text-cyanElectric transition-colors">Shop Storefront</a></li>
+            <li><a href="#baseball-miniatures" class="hover:text-cyanElectric transition-colors">Youth Baseball Figures</a></li>
+            <li><a href="#storefront" class="hover:text-cyanElectric transition-colors">Storefront Catalog</a></li>
             <li><a href="#photo-to-3d" class="hover:text-cyanElectric transition-colors">Photo-to-3D Studio</a></li>
             <li><a href="#portfolio" class="hover:text-cyanElectric transition-colors">Portfolio Showcase</a></li>
-            <li><a href="#business-solutions" class="hover:text-cyanElectric transition-colors">Business Solutions</a></li>
           </ul>
         </div>
 
         <div>
-          <h4 class="font-display text-xs font-bold text-white uppercase tracking-wider mb-4">Capabilities</h4>
+          <h4 class="font-display text-xs font-bold text-white uppercase tracking-wider mb-4">Services</h4>
           <ul class="space-y-2.5 text-sm text-slate-400">
-            <li>8K Ultra-Fine SLA Resin Printing</li>
-            <li>Picture-to-3D Custom Figurines</li>
-            <li>Wargaming Armies &amp; Modular Terrain</li>
-            <li>Business 3D Models &amp; Prototypes</li>
-            <li>Studio Commission Painting</li>
+            <li>4&quot;–12&quot; Youth Baseball Action Figures</li>
+            <li>16K Ultra-Fine SLA Resin Printing</li>
+            <li>Studio Hand-Painted Commissions</li>
+            <li>Wargaming Terrain &amp; Business 3D</li>
           </ul>
         </div>
 
         <div>
           <h4 class="font-display text-xs font-bold text-white uppercase tracking-wider mb-4">Contact</h4>
           <ul class="space-y-2.5 text-sm text-slate-400">
-            <li id="footer-contact-email">studio@robocopminiatures.com</li>
+            <li><a href="mailto:studio@robocopminiatures.com" class="hover:text-cyanElectric transition-colors">studio@robocopminiatures.com</a></li>
+            <li>robocopminiatures.com</li>
             <li>Mon – Fri · 9:00 AM – 6:00 PM EST</li>
             <li>Insured Nationwide Shipping</li>
           </ul>
@@ -844,564 +911,443 @@
 
       <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <p>© 2026 Robocop Miniatures, LLC. All rights reserved.</p>
-        <p>Deployed with Precision · GitHub + Netlify Ready</p>
+        <p>16K SLA Precision · Snipcart &amp; Netlify Forms Ready</p>
       </div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       SLIDE-OVER DEMO CART DRAWER (Used when checkoutMode === "demo")
-  ====================================================================== -->
-  <div id="cart-backdrop" class="fixed inset-0 z-50 bg-obsidian/60 backdrop-blur-xs hidden"></div>
-  <aside
-    id="cart-drawer"
-    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
-    aria-label="Shopping Cart"
-  >
-    <div class="flex items-center justify-between px-6 py-5 border-b border-slate-200">
-      <div>
-        <h3 class="font-display text-lg font-bold text-obsidian">Your Studio Cart</h3>
-        <p id="cart-drawer-count" class="text-xs text-slate-500">0 items selected</p>
-      </div>
-      <button id="close-cart-btn" type="button" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-obsidian" aria-label="Close cart">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
-
-    <div class="border-t border-slate-200 px-6 py-5 bg-slate-50 space-y-4">
-      <div class="space-y-1.5 text-sm">
-        <div class="flex justify-between text-slate-600">
-          <span>Base Prints</span>
-          <span id="cart-base-subtotal">$0.00</span>
-        </div>
-        <div class="flex justify-between text-slate-600">
-          <span>Painting Commissions</span>
-          <span id="cart-paint-subtotal">$0.00</span>
-        </div>
-        <div class="flex justify-between font-display text-base font-bold text-obsidian pt-2 border-t border-slate-200">
-          <span>Subtotal</span>
-          <span id="cart-total">$0.00</span>
-        </div>
-      </div>
-
-      <button
-        id="demo-checkout-btn"
-        type="button"
-        disabled
-        class="w-full py-3.5 rounded-xl bg-obsidian text-white font-semibold text-sm hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
-      >
-        Complete Demo Checkout
-      </button>
-    </div>
-  </aside>
-
-  <!-- DEMO CHECKOUT MODAL -->
-  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/70 backdrop-blur-xs">
-    <div class="bg-white rounded-2xl max-w-md w-full p-7 shadow-2xl border border-slate-200 text-center space-y-5">
-      <div class="mx-auto w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
-        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-        </svg>
-      </div>
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-widest text-cyanDeep">Preview Mode Confirmation</p>
-        <h3 class="font-display text-2xl font-bold text-obsidian mt-1">Demo Order Confirmed</h3>
-        <p id="checkout-summary-text" class="text-sm text-slate-600 mt-2"></p>
-      </div>
-      <div class="rounded-xl bg-slate-100 px-4 py-2.5 text-xs font-mono text-slate-700">
-        Order #: <span id="checkout-order-id" class="font-bold text-obsidian">RCM-ORD-0000</span>
-      </div>
-      <button
-        id="close-checkout-modal-btn"
-        type="button"
-        class="w-full py-3 rounded-xl bg-obsidian text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
-      >
-        Continue Browsing
-      </button>
-    </div>
-  </div>
-
-  <!-- PORTFOLIO LIGHTBOX MODAL -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
-      <div id="lightbox-artwork" class="bg-obsidian p-6 flex items-center justify-center min-h-[250px]"></div>
-      <div class="p-6 sm:p-8 space-y-4">
-        <div class="flex items-start justify-between gap-4">
-          <div>
-            <span id="lightbox-category" class="inline-block px-2.5 py-1 rounded-full bg-cyan-50 text-cyanDeep text-xs font-semibold mb-2"></span>
-            <h3 id="lightbox-title" class="font-display text-2xl font-bold text-obsidian"></h3>
-          </div>
-          <button id="close-lightbox-btn" type="button" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-obsidian" aria-label="Close lightbox">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-        <p id="lightbox-desc" class="text-sm text-slate-600 leading-relaxed"></p>
-        <div id="lightbox-specs" class="flex flex-wrap gap-2 pt-1"></div>
-        <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-          <a href="#photo-to-3d" id="lightbox-cta" class="text-sm font-semibold text-cyanDeep hover:underline">Commission Something Similar →</a>
-          <button id="close-lightbox-btn-2" type="button" class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Floating Toast Message -->
   <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
-    <div class="px-5 py-3 rounded-xl bg-obsidian text-white text-sm font-medium shadow-xl border border-white/10 flex items-center gap-2.5">
+    <div class="px-5 py-3 rounded-xl bg-obsidian text-white text-sm font-medium shadow-xl border border-white/15 flex items-center gap-2.5">
       <span class="w-2 h-2 rounded-full bg-cyanElectric"></span>
       <span id="toast-message">Updated</span>
     </div>
   </div>
 
   <!-- =====================================================================
-       SNIPCART STATIC HTML CATALOG (REQUIRED FOR SERVER-SIDE ORDER VALIDATION)
-       Snipcart's crawler fetches "/" (this raw HTML file) without running JS
-       to verify product prices and custom options before finalizing payment.
-       Keep these attributes in sync with SITE_CONFIG.PRODUCTS below (or point
-       data-item-url to "/products.json" if you host a JSON catalog file).
+       7. SNIPCART STATIC CRAWLER CATALOG (ALL 11 EXACT ACTIVE PRODUCTS)
+       Required for Snipcart server-side price & option validation.
   ====================================================================== -->
-  <div id="snipcart-static-catalog" hidden aria-hidden="true">
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-vanguard-mech"
-      data-item-name="Vanguard Enforcer Mech"
-      data-item-price="48.00"
-      data-item-url="/"
-      data-item-description="Heavy armored centerpiece mech with crisp panel lines and scenic urban rubble base."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-strike-squad"
-      data-item-name="Cyber-Tactical Strike Squad (3x)"
-      data-item-price="34.00"
-      data-item-url="/"
-      data-item-description="Three dynamic squad troopers printed in impact-resistant gray photopolymer resin."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-portrait-bust"
-      data-item-name="Custom Photo-to-3D Portrait Bust"
-      data-item-price="95.00"
-      data-item-url="/"
-      data-item-description="Custom sculpted from your photos into a collector bust with engraved presentation plinth."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-collector-hero"
-      data-item-name="Personal Full-Body Miniature"
-      data-item-price="85.00"
-      data-item-url="/"
-      data-item-description="Turn a loved one, RPG hero, or keepsake photo into a museum-sharp 8K SLA figurine."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-arch-model"
-      data-item-name="Architectural Concept Scale Model"
-      data-item-price="165.00"
-      data-item-url="/"
-      data-item-description="Crisp architectural massing and facade model built for investor and client presentations."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-eng-prototype"
-      data-item-name="Industrial Product Prototype Kit"
-      data-item-price="120.00"
-      data-item-url="/"
-      data-item-description="High-accuracy physical product representation for trade shows and mechanical fit-checks."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-sector9-ruins"
-      data-item-name="Sector 9 Modular Ruin Set"
-      data-item-price="52.00"
-      data-item-url="/"
-      data-item-description="Multi-level sci-fi city ruins designed for line-of-sight tactical wargaming boards."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
-    <button
-      class="snipcart-add-item"
-      data-item-id="rcm-command-bastion"
-      data-item-name="Command Bastion &amp; Turret"
-      data-item-price="44.00"
-      data-item-url="/"
-      data-item-description="Fortified tabletop bunker featuring rotating turret mount and accessible interior."
-      data-item-custom1-name="Painting Commission"
-      data-item-custom1-options="Raw SLA Print|Painted Commission[+35.00]"
-    ></button>
+  <div id="snipcart-static-catalog" style="display: none;" aria-hidden="true">
+    <a href="#" class="snipcart-add-item" data-item-id="baseball-figure-4in" data-item-name="Custom Youth Baseball Action Figure (4&quot;)" data-item-price="75.00" data-item-url="/" data-item-description="Custom 4-inch 16K SLA resin action figure sculpted from parent-submitted game-day photos, mounted on a home-plate display base with player name and jersey number." data-item-image="baseball-figure-4in.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+100.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="baseball-figure-6in" data-item-name="Custom Youth Baseball Action Figure (6&quot;)" data-item-price="100.00" data-item-url="/" data-item-description="Custom 6-inch 16K SLA resin action figure sculpted from batting, pitching, or fielding photos, complete with engraved home-plate base." data-item-image="baseball-figure-6in.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+100.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="baseball-figure-8in" data-item-name="Custom Youth Baseball Action Figure (8&quot;)" data-item-price="150.00" data-item-url="/" data-item-description="Collector-size 8-inch 16K SLA resin youth baseball statue capturing jersey, glove, bat, and dynamic action stance from high-res photos." data-item-image="baseball-figure-8in.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+125.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="baseball-figure-10in" data-item-name="Custom Youth Baseball Action Figure (10&quot;)" data-item-price="175.00" data-item-url="/" data-item-description="Showcase 10-inch 16K SLA resin baseball statue ideal for trophy shelves and end-of-season awards, with optional full team-color hand painting." data-item-image="baseball-figure-10in.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+150.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="baseball-figure-12in" data-item-name="Custom Youth Baseball Action Figure (12&quot;)" data-item-price="250.00" data-item-url="/" data-item-description="Flagship 12-inch centerpiece youth baseball statue printed in 16K resin with museum-grade detail, engraved home-plate display base, and optional full hand-painted finish." data-item-image="baseball-figure-12in.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+150.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="cyber-mech-90mm" data-item-name="Grimdark Cyber Mech 90mm" data-item-price="55.00" data-item-url="/" data-item-description="Ultra-high detail 90mm display miniature printed on 16K SLA in Space Grey resin. Features dynamic heroic pose with Plasma Gun and tech-armor plates." data-item-image="cyber-knight-90mm.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+100.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="grimdark-Bladed-squad" data-item-name="Grimdark Bladed Squad (3-Pack)" data-item-price="34.00" data-item-url="/" data-item-description="Squad of 3 multi-part sci-fi gothic knights with modular storm weapons and shield options. Compatible with major tabletop wargaming systems." data-item-image="grimdark-Bladed-3pack.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+100.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="ruined-cathedral-terrain-set" data-item-name="Modular Ruined Cathedral Terrain Set" data-item-price="58.00" data-item-url="/" data-item-description="Heavy ruined gothic cathedral walls with detailed buttresses, shattered stained-glass arches, and line-of-sight blocking parapets." data-item-image="ruined-cathedral-set.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+100.00]">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="custom-photo-to-3d-bust" data-item-name="Custom Hero / Pet Photo-to-3D Bust" data-item-price="85.00" data-item-url="/" data-item-description="Photogrammetry &amp; digital sculpt reconstructed from 3-5 reference customer photos. Finished on an integrated museum plinth." data-item-image="custom-photo-bust.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+100.00]">Add to Cart</a>
+
+    <!-- Omitting data-item-custom1-* because paintingPrice === 0 -->
+    <a href="#" class="snipcart-add-item" data-item-id="architectural-massing-model" data-item-name="Architectural Concept Massing Model" data-item-price="250.00" data-item-url="/" data-item-description="High-precision SLA physical scale model for client design presentations, urban planning reviews, and commercial pitch decks." data-item-image="architectural-massing-model.webp">Add to Cart</a>
+
+    <a href="#" class="snipcart-add-item" data-item-id="industrial-trade-show-prototype" data-item-name="Industrial Prototype / Trade Show Display Model" data-item-price="250.00" data-item-url="/" data-item-description="Dimensional tolerance verification and trade-show showcase prototype with snap-fit component tolerances and smooth tactile finish." data-item-image="industrial-trade-show-model.webp" data-item-custom1-name="Painting Commission" data-item-custom1-options="Raw SLA Print|Painted Commission[+250.00]">Add to Cart</a>
   </div>
 
   <!-- =====================================================================
-       MAIN APPLICATION SCRIPT & EASY-TO-EDIT SITE_CONFIG
+       MAIN APPLICATION SCRIPT & SITE_CONFIG
   ====================================================================== -->
   <script>
-    /* =====================================================================
-       EASY-TO-EDIT SITE CONFIGURATION
-       Edit product titles, prices, descriptions, portfolio items, or your
-       contact email right here.
-       SNIPCART SYNC NOTE:
-       Whenever you change a product's id, name, basePrice, or paintingFee
-       below, update the matching <button> inside #snipcart-static-catalog
-       above (or set itemUrl: "/products.json" and host a JSON catalog file)
-       so Snipcart's server-side price validation passes on live checkout.
-    ====================================================================== */
     const SITE_CONFIG = {
-      contactEmail: "studio@robocopminiatures.com",
       itemUrl: "/",
 
-      // Curated Storefront Catalog (overridden if ./products.json is present on your host)
+      BASEBALL_TIERS: [
+        { id: "baseball-figure-4in", sizeKey: "4in", height: '4" Height', metric: "~100mm", unpainted: 75, painted: 175, paintAdd: 100, tag: "Desk Scale" },
+        { id: "baseball-figure-6in", sizeKey: "6in", height: '6" Height', metric: "~150mm", unpainted: 100, painted: 200, paintAdd: 100, tag: "Popular Gift" },
+        { id: "baseball-figure-8in", sizeKey: "8in", height: '8" Height', metric: "~200mm", unpainted: 150, painted: 275, paintAdd: 125, tag: "Best Seller", featured: true },
+        { id: "baseball-figure-10in", sizeKey: "10in", height: '10" Height', metric: "~255mm", unpainted: 175, painted: 325, paintAdd: 150, tag: "Trophy Shelf" },
+        { id: "baseball-figure-12in", sizeKey: "12in", height: '12" Height', metric: "~305mm", unpainted: 250, painted: 400, paintAdd: 150, tag: "Flagship Statue" }
+      ],
+
       PRODUCTS: [
         {
-          id: "rcm-vanguard-mech",
-          name: "Vanguard Enforcer Mech",
-          category: "Wargaming",
-          basePrice: 48,
-          paintingFee: 35,
-          scale: "75mm Scale · 8K Tough Resin",
-          description: "Heavy armored centerpiece mech with crisp panel lines and scenic urban rubble base.",
-          badge: "Bestseller",
-          image: "mech"
+          id: "baseball-figure-4in",
+          name: 'Custom Youth Baseball Action Figure (4")',
+          category: "Baseball Miniatures",
+          scale: '4" Height (~100mm)',
+          price: 75.00,
+          paintingPrice: 100.00,
+          image: "baseball-figure-4in.webp",
+          fallbackKey: "baseball",
+          description: "Custom 4-inch 16K SLA resin action figure sculpted from parent-submitted game-day photos, mounted on a home-plate display base with player name and jersey number."
         },
         {
-          id: "rcm-strike-squad",
-          name: "Cyber-Tactical Strike Squad (3x)",
-          category: "Wargaming",
-          basePrice: 34,
-          paintingFee: 35,
-          scale: "32mm Heroic · ABS-Like SLA",
-          description: "Three dynamic squad troopers printed in impact-resistant gray photopolymer resin.",
-          badge: "Tabletop Ready",
-          image: "squad"
+          id: "baseball-figure-6in",
+          name: 'Custom Youth Baseball Action Figure (6")',
+          category: "Baseball Miniatures",
+          scale: '6" Height (~150mm)',
+          price: 100.00,
+          paintingPrice: 100.00,
+          image: "baseball-figure-6in.webp",
+          fallbackKey: "baseball",
+          description: "Custom 6-inch 16K SLA resin action figure sculpted from batting, pitching, or fielding photos, complete with engraved home-plate base."
         },
         {
-          id: "rcm-portrait-bust",
-          name: "Custom Photo-to-3D Portrait Bust",
+          id: "baseball-figure-8in",
+          name: 'Custom Youth Baseball Action Figure (8")',
+          category: "Baseball Miniatures",
+          scale: '8" Height (~200mm)',
+          price: 150.00,
+          paintingPrice: 125.00,
+          image: "baseball-figure-8in.webp",
+          fallbackKey: "baseball",
+          description: "Collector-size 8-inch 16K SLA resin youth baseball statue capturing jersey, glove, bat, and dynamic action stance from high-res photos."
+        },
+        {
+          id: "baseball-figure-10in",
+          name: 'Custom Youth Baseball Action Figure (10")',
+          category: "Baseball Miniatures",
+          scale: '10" Height (~255mm)',
+          price: 175.00,
+          paintingPrice: 150.00,
+          image: "baseball-figure-10in.webp",
+          fallbackKey: "baseball",
+          description: "Showcase 10-inch 16K SLA resin baseball statue ideal for trophy shelves and end-of-season awards, with optional full team-color hand painting."
+        },
+        {
+          id: "baseball-figure-12in",
+          name: 'Custom Youth Baseball Action Figure (12")',
+          category: "Baseball Miniatures",
+          scale: '12" Height (~305mm)',
+          price: 250.00,
+          paintingPrice: 150.00,
+          image: "baseball-figure-12in.webp",
+          fallbackKey: "baseball",
+          description: "Flagship 12-inch centerpiece youth baseball statue printed in 16K resin with museum-grade detail, engraved home-plate display base, and optional full hand-painted finish."
+        },
+        {
+          id: "cyber-mech-90mm",
+          name: "Grimdark Cyber Mech 90mm",
           category: "Miniatures",
-          basePrice: 95,
-          paintingFee: 35,
-          scale: "150mm Display · Sculpt Proof Included",
-          description: "Custom sculpted from your photos into a collector bust with engraved presentation plinth.",
-          badge: "Photo-to-3D",
-          image: "bust"
+          scale: "90mm Assault Scale",
+          price: 55.00,
+          paintingPrice: 100.00,
+          image: "cyber-knight-90mm.webp",
+          fallbackKey: "mech",
+          description: "Ultra-high detail 90mm display miniature printed on 16K SLA in Space Grey resin. Features dynamic heroic pose with Plasma Gun and tech-armor plates."
         },
         {
-          id: "rcm-collector-hero",
-          name: "Personal Full-Body Miniature",
+          id: "grimdark-Bladed-squad",
+          name: "Grimdark Bladed Squad (3-Pack)",
           category: "Miniatures",
-          basePrice: 85,
-          paintingFee: 35,
-          scale: "75mm Collector · Custom Pose",
-          description: "Turn a loved one, RPG hero, or keepsake photo into a museum-sharp 8K SLA figurine.",
-          badge: "Custom Sculpt",
-          image: "figurine"
+          scale: "40mm Heroic Scale",
+          price: 34.00,
+          paintingPrice: 100.00,
+          image: "grimdark-Bladed-3pack.webp",
+          fallbackKey: "squad",
+          description: "Squad of 3 multi-part sci-fi gothic knights with modular storm weapons and shield options. Compatible with major tabletop wargaming systems."
         },
         {
-          id: "rcm-arch-model",
-          name: "Architectural Concept Scale Model",
-          category: "Business 3D",
-          basePrice: 165,
-          paintingFee: 35,
-          scale: "1:200 Scale · Precision Matte",
-          description: "Crisp architectural massing and facade model built for investor and client presentations.",
-          badge: "B2B Display",
-          image: "architecture"
+          id: "ruined-cathedral-terrain-set",
+          name: "Modular Ruined Cathedral Terrain Set",
+          category: "Wargaming Needs",
+          scale: "28-32mm Scale (4 Wall Sections)",
+          price: 58.00,
+          paintingPrice: 100.00,
+          image: "ruined-cathedral-set.webp",
+          fallbackKey: "terrain",
+          description: "Heavy ruined gothic cathedral walls with detailed buttresses, shattered stained-glass arches, and line-of-sight blocking parapets."
         },
         {
-          id: "rcm-eng-prototype",
-          name: "Industrial Product Prototype Kit",
-          category: "Business 3D",
-          basePrice: 120,
-          paintingFee: 35,
-          scale: "±0.05mm Tolerance · Engineering Resin",
-          description: "High-accuracy physical product representation for trade shows and mechanical fit-checks.",
-          badge: "CAD-to-SLA",
-          image: "prototype"
+          id: "custom-photo-to-3d-bust",
+          name: "Custom Hero / Pet Photo-to-3D Bust",
+          category: "Photo-to-3D",
+          scale: "100mm Display Bust + Plinth",
+          price: 85.00,
+          paintingPrice: 100.00,
+          image: "custom-photo-bust.webp",
+          fallbackKey: "bust",
+          description: "Photogrammetry & digital sculpt reconstructed from 3-5 reference customer photos. Finished on an integrated museum plinth."
         },
         {
-          id: "rcm-sector9-ruins",
-          name: "Sector 9 Modular Ruin Set",
-          category: "Terrain",
-          basePrice: 52,
-          paintingFee: 35,
-          scale: "28–32mm · Interlocking Pieces",
-          description: "Multi-level sci-fi city ruins designed for line-of-sight tactical wargaming boards.",
-          badge: "Modular",
-          image: "terrain"
+          id: "architectural-massing-model",
+          name: "Architectural Concept Massing Model",
+          category: "Business Solutions",
+          scale: "1:200 Scale (180x120x95mm)",
+          price: 250.00,
+          paintingPrice: 0.00,
+          image: "architectural-massing-model.webp",
+          fallbackKey: "architecture",
+          description: "High-precision SLA physical scale model for client design presentations, urban planning reviews, and commercial pitch decks."
         },
         {
-          id: "rcm-command-bastion",
-          name: "Command Bastion & Turret",
-          category: "Terrain",
-          basePrice: 44,
-          paintingFee: 35,
-          scale: "32mm · Removable Roof",
-          description: "Fortified tabletop bunker featuring rotating turret mount and accessible interior.",
-          badge: "New Release",
-          image: "bunker"
+          id: "industrial-trade-show-prototype",
+          name: "Industrial Prototype / Trade Show Display Model",
+          category: "Business Solutions",
+          scale: "1:1 Scale Housing (150x85x60mm)",
+          price: 250.00,
+          paintingPrice: 250.00,
+          image: "industrial-trade-show-model.webp",
+          fallbackKey: "prototype",
+          description: "Dimensional tolerance verification and trade-show showcase prototype with snap-fit component tolerances and smooth tactile finish."
         }
       ],
 
-      // Curated Portfolio Showcase Items
       PORTFOLIO: [
         {
-          id: "port-01",
-          title: "Chrome Enforcer Display Centerpiece",
+          id: "port-bb-01",
+          title: 'Game-Day Batter 8" Hand-Painted Statue',
+          category: "Baseball Figures",
+          specs: '8" Height · Team-Color Studio Paint',
+          image: "baseball-figure-8in.webp",
+          fallbackKey: "baseball",
+          description: "Sculpted from a single game-day batting swing photo, hand-painted in navy and crimson pinstripes on an engraved home-plate plinth."
+        },
+        {
+          id: "port-bb-02",
+          title: 'Youth Pitcher Wind-Up 6" Raw 16K SLA Print',
+          category: "Baseball Figures",
+          specs: '6" Height · Raw 16K Space Grey Resin',
+          image: "baseball-figure-6in.webp",
+          fallbackKey: "baseball",
+          description: "Dynamic mid-wind-up pitching statue capturing jersey folds, glove webbing, and cleat detail straight off the 16K SLA build plate."
+        },
+        {
+          id: "PORT-001",
+          title: "Dreadnought Ancient Walker",
           category: "Painted Commissions",
-          material: "8K Tough Photopolymer Resin (0.02mm)",
-          finish: "Parade Airbrush + OSL Visor Glow",
-          description: "Commission-painted metallic armor with electric cyan visor lighting, weathered edge chipping, and matte protective varnish.",
-          image: "mech"
+          specs: "120mm Height · Display Collector Grade",
+          image: "port-dreadnought-ancient.webp",
+          fallbackKey: "mech",
+          description: "16K SLA print with magnetized heavy weapon arms, battle damage weathering, and multi-layer OSL plasma glow."
         },
         {
-          id: "port-02",
-          title: "Anniversary Photo-to-3D Portrait Bust",
-          category: "Photo-to-3D Busts",
-          material: "8K Matte Gray SLA Resin (0.025mm)",
-          finish: "Hand-Sanded Satin Prime",
-          description: "Digitally sculpted from two smartphone photos into a 150mm heirloom bust with custom base engraving.",
-          image: "bust"
+          id: "PORT-002",
+          title: "Cyber Infiltrator Assassin 75mm",
+          category: "Painted Commissions",
+          specs: "75mm Scale · Illuminated Plinth",
+          image: "port-cyber-infiltrator.webp",
+          fallbackKey: "squad",
+          description: "High-resolution resin miniature with wet-blended glowing neon katana edge and custom cyber-street display plinth."
         },
         {
-          id: "port-03",
-          title: "Mixed-Use Commercial Tower Model",
-          category: "Business Models",
-          material: "Rigid Engineering Matte Resin",
-          finish: "Architectural Clean White + Accent",
-          description: "Produced for a real-estate investor pitch featuring crisp window mullions and removable upper floors.",
-          image: "architecture"
-        },
-        {
-          id: "port-04",
-          title: "Unprimed 8K Tactical Squad Masters",
+          id: "PORT-003",
+          title: "Modular Gothic Bastion Tower",
           category: "Raw SLA Prints",
-          material: "ABS-Like High-Detail Gray Resin",
-          finish: "Raw Washed & UV-Cured",
-          description: "Straight-off-the-plate miniature squad demonstrating zero visible layer lines and razor-sharp armor seams.",
-          image: "squad"
+          specs: "220x140x140mm · 3 Stackable Tiers",
+          image: "port-gothic-bastion.webp",
+          fallbackKey: "terrain",
+          description: "Precision printed at 0.025mm layer height in Space Grey resin; ultrasonic cleaned with zero visible layer lines."
         },
         {
-          id: "port-05",
-          title: "Precision Gearbox Assembly Prototype",
-          category: "Business Models",
-          material: "High-Temp Tough Engineering Resin",
-          finish: "Functional Fit-Check Finish",
-          description: "Multi-part mechanical display prototype engineered for trade-show demonstrations and tolerance verification.",
-          image: "prototype"
+          id: "PORT-004",
+          title: "Canine Companion Memorial Plaque",
+          category: "Photo-to-3D",
+          specs: "110x90x75mm · Cold-Cast Bronze Finish",
+          image: "port-canine-memorial.webp",
+          fallbackKey: "bust",
+          description: "3D likeness sculpted from 4 smartphone reference photos, printed in 16K resin with hand-rubbed bronze patina."
         },
         {
-          id: "port-06",
-          title: "Sector 9 Tournament Tabletop Set",
-          category: "Painted Commissions",
-          material: "Durable ABS-Like Resin Blend",
-          finish: "Tabletop+ Weathering & Grime",
-          description: "Complete modular ruin set finished with concrete stippling, hazard stripes, and glowing console panels.",
-          image: "terrain"
+          id: "PORT-005",
+          title: "Medical Diagnostic Enclosure Prototype",
+          category: "Business 3D Models",
+          specs: "165x110x55mm · ±0.05mm Tolerance",
+          image: "port-biotech-enclosure.webp",
+          fallbackKey: "prototype",
+          description: "Functional prototype with threaded brass inserts and internal PCB mounting standoffs for BioTech Innovations."
+        },
+        {
+          id: "PORT-006",
+          title: "Urban High-Rise Massing Model",
+          category: "Business 3D Models",
+          specs: "200x150x120mm · Architectural Site Model",
+          image: "port-urban-massing.webp",
+          fallbackKey: "architecture",
+          description: "Multi-block architectural site model featuring frosted resin podiums, tinted tower cores, and engraved street grid."
         }
       ]
+    };
+
+    /* -------------------------------------------------------------------
+       SVG FALLBACK GENERATOR (Used cleanly via onerror before .webp upload)
+    -------------------------------------------------------------------- */
+    window.getStudioFallbackSvg = function (key, label) {
+      const safeLabel = String(label || '16K SLA').replace(/[<>&"]/g, '').slice(0, 26);
+      const accent = key === 'baseball' ? '#D92D20' : '#00E5FF';
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+        <defs>
+          <radialGradient id="bg" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#0B0E14" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+        <rect width="400" height="300" fill="#0B0E14"/>
+        <rect width="400" height="300" fill="url(#bg)"/>
+        <polygon points="200,56 268,95 268,175 200,214 132,175 132,95" fill="none" stroke="#E2E8F0" stroke-opacity="0.35" stroke-width="2"/>
+        <path d="M156 126 H244 L234 142 H166 Z" fill="${accent}"/>
+        <text x="200" y="252" text-anchor="middle" fill="#CBD5E1" font-family="sans-serif" font-size="13" font-weight="600">${safeLabel}</text>
+        <text x="200" y="272" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="10">ROBOCOP MINIATURES · 16K SLA</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     };
 
     (function () {
       'use strict';
 
-      /* -------------------------------------------------------------------
-         1. APPLICATION STATE
-      -------------------------------------------------------------------- */
-      let activeProducts = SITE_CONFIG.PRODUCTS;
+      const MAX_PHOTO_BYTES = 7_500_000;
       let activeShopCategory = 'All';
       let activePortfolioFilter = 'All';
       const paintToggleState = {};
-      let demoCart = [];
+      const slotFiles = { '1': null, '2': null, '3': null };
 
-      /* -------------------------------------------------------------------
-         2. OPTIONAL EXTERNAL CATALOG LOADER (./products.json)
-      -------------------------------------------------------------------- */
-      async function tryLoadExternalProducts() {
-        if (!isLiveHostedDomain()) return;
-        try {
-          const res = await fetch('./products.json', { cache: 'no-store' });
-          if (!res.ok) return;
-          const data = await res.json();
-          if (Array.isArray(data) && data.length > 0) {
-            activeProducts = data;
-            renderProducts();
-          }
-        } catch (_err) {
-          // Gracefully keep inline SITE_CONFIG.PRODUCTS
-        }
-      }
-
-      /* -------------------------------------------------------------------
-         3. BESPOKE INLINE SVG ARTWORK RENDERER (OR REAL IMAGE URL)
-      -------------------------------------------------------------------- */
-      function renderArtwork(imageKey, altText) {
-        if (typeof imageKey === 'string' && /^(https?:\/\/|\/|\.\/)/.test(imageKey)) {
-          return `<img src="${imageKey}" alt="${altText}" class="w-full h-full object-cover" loading="lazy" />`;
-        }
-
-        const palettes = {
-          mech: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="gMech" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#00E5FF" stop-opacity="0.25"/><stop offset="100%" stop-color="#0B0D12" stop-opacity="0"/></radialGradient></defs><rect width="320" height="240" fill="#0B0D12"/><rect width="320" height="240" fill="url(#gMech)"/><ellipse cx="160" cy="202" rx="72" ry="12" fill="#1E293B" stroke="#00E5FF" stroke-opacity="0.5"/><path d="M112 162L128 112L160 100L192 112L208 162L188 196H132L112 162Z" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.2"/><path d="M138 72C138 56 182 56 182 72V98L160 108L138 98V72Z" fill="#CBD5E1"/><path d="M140 77H180L176 85H144L140 77Z" fill="#00E5FF"/><polygon points="160,132 172,144 160,156 148,144" fill="#00E5FF"/></svg>`,
-          squad: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#0B0D12"/><ellipse cx="95" cy="192" rx="34" ry="8" fill="#1E293B"/><ellipse cx="160" cy="198" rx="38" ry="9" fill="#1E293B" stroke="#00E5FF" stroke-opacity="0.5"/><ellipse cx="225" cy="192" rx="34" ry="8" fill="#1E293B"/><path d="M78 184L84 128H106L112 184Z" fill="#64748B"/><circle cx="95" cy="112" r="13" fill="#94A3B8"/><rect x="86" y="109" width="18" height="4" rx="2" fill="#00E5FF"/><path d="M140 190L147 118H173L180 190Z" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1"/><circle cx="160" cy="100" r="15" fill="#CBD5E1"/><rect x="149" y="96" width="22" height="5" rx="2" fill="#00E5FF"/><path d="M208 184L214 128H236L242 184Z" fill="#64748B"/><circle cx="225" cy="112" r="13" fill="#94A3B8"/><rect x="216" y="109" width="18" height="4" rx="2" fill="#00E5FF"/></svg>`,
-          bust: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#0B0D12"/><rect x="122" y="182" width="76" height="26" rx="4" fill="#1E293B" stroke="#00E5FF" stroke-opacity="0.5"/><path d="M108 182C112 142 132 126 160 126C188 126 208 142 212 182Z" fill="#94A3B8" stroke="#CBD5E1" stroke-width="1.2"/><ellipse cx="160" cy="88" rx="28" ry="34" fill="#CBD5E1"/><line x1="70" y1="108" x2="250" y2="108" stroke="#00E5FF" stroke-dasharray="4 4" stroke-opacity="0.7"/><circle cx="70" cy="108" r="3" fill="#00E5FF"/><circle cx="250" cy="108" r="3" fill="#00E5FF"/></svg>`,
-          figurine: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#0B0D12"/><ellipse cx="160" cy="202" rx="56" ry="11" fill="#1E293B" stroke="#00E5FF" stroke-opacity="0.6"/><path d="M142 194L148 112H172L178 194H166L160 154L154 194Z" fill="#CBD5E1"/><path d="M134 114L160 102L186 114L178 148H142L134 114Z" fill="#94A3B8" stroke="#E2E8F0"/><circle cx="160" cy="80" r="18" fill="#E2E8F0"/><rect x="148" y="76" width="24" height="5" rx="2.5" fill="#00E5FF"/></svg>`,
-          architecture: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#0B0D12"/><polygon points="48,186 160,152 272,186 160,218" fill="#1E293B" stroke="#00E5FF" stroke-opacity="0.45"/><polygon points="94,174 94,96 146,80 146,162" fill="#CBD5E1" stroke="#0B0D12"/><polygon points="146,162 146,80 184,92 184,174" fill="#94A3B8" stroke="#0B0D12"/><polygon points="168,176 168,58 214,44 214,162" fill="#F1F5F9" stroke="#0B0D12"/><polygon points="214,162 214,44 244,56 244,174" fill="#64748B" stroke="#0B0D12"/><line x1="168" y1="78" x2="214" y2="64" stroke="#00E5FF" stroke-width="1.5"/></svg>`,
-          prototype: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#0B0D12"/><circle cx="160" cy="120" r="64" fill="none" stroke="#00E5FF" stroke-opacity="0.35" stroke-dasharray="5 5"/><circle cx="160" cy="120" r="46" fill="#1E293B" stroke="#CBD5E1" stroke-width="3"/><circle cx="160" cy="120" r="22" fill="#0B0D12" stroke="#00E5FF" stroke-width="2.5"/><rect x="152" y="54" width="16" height="18" rx="2" fill="#CBD5E1"/><rect x="152" y="168" width="16" height="18" rx="2" fill="#CBD5E1"/><rect x="94" y="112" width="18" height="16" rx="2" fill="#CBD5E1"/><rect x="208" y="112" width="18" height="16" rx="2" fill="#CBD5E1"/></svg>`,
-          terrain: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#0B0D12"/><polygon points="44,194 276,194 256,210 64,210" fill="#1E293B"/><path d="M74 194V78L114 96V128L142 114V194Z" fill="#64748B" stroke="#CBD5E1"/><path d="M162 194V62L218 82L236 122V194Z" fill="#94A3B8" stroke="#E2E8F0"/><rect x="182" y="102" width="22" height="28" fill="#0B0D12"/><rect x="182" y="148" width="22" height="28" fill="#0B0D12"/><line x1="74" y1="194" x2="246" y2="194" stroke="#00E5FF" stroke-width="1.5"/></svg>`,
-          bunker: `<svg viewBox="0 0 320 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="240" fill="#0B0D12"/><polygon points="62,190 88,118 232,118 258,190" fill="#64748B" stroke="#CBD5E1" stroke-width="1.5"/><rect x="108" y="138" width="104" height="14" rx="2" fill="#0B0D12"/><rect x="116" y="142" width="88" height="5" rx="2" fill="#00E5FF"/><path d="M126 118L138 86H182L194 118Z" fill="#94A3B8" stroke="#E2E8F0"/><rect x="184" y="94" width="54" height="8" rx="3" fill="#CBD5E1"/></svg>`
-        };
-
-        return palettes[imageKey] || palettes.mech;
-      }
-
-      /* -------------------------------------------------------------------
-         4. SMART SNIPCART MODE DETECTION (LIVE VS. PREVIEW CART)
-         Checks window.SnipcartSettings.publicApiKey in <head>.
-         - Placeholder ("YOUR_API_KEY") => Preview Cart + dismissible banner
-         - Real Snipcart key            => Native Snipcart v3 cart & checkout
-      -------------------------------------------------------------------- */
-      function isSnipcartLive() {
-        const key = (window.SnipcartSettings && window.SnipcartSettings.publicApiKey || '').trim();
-        return Boolean(key) && key !== 'YOUR_API_KEY';
-      }
-
-      function initCheckoutMode() {
-        const live = isSnipcartLive();
-        const modePill = document.getElementById('checkout-mode-pill');
-        const previewBanner = document.getElementById('snipcart-preview-banner');
-        const emailEl = document.getElementById('footer-contact-email');
-
-        if (emailEl && SITE_CONFIG.contactEmail) {
-          emailEl.textContent = SITE_CONFIG.contactEmail;
-        }
-
-        if (live) {
-          modePill.textContent = 'Checkout: Snipcart Live';
-          previewBanner.classList.add('hidden');
-        } else {
-          modePill.textContent = 'Mode: Preview Cart';
-          previewBanner.classList.remove('hidden');
-
-          // Capture-phase interceptor so clicking .snipcart-add-item or .snipcart-checkout
-          // opens the built-in Preview Cart instead of triggering an invalid-key Snipcart popup.
-          document.addEventListener('click', (e) => {
-            if (isSnipcartLive()) return;
-
-            const addBtn = e.target.closest('.snipcart-add-item');
-            if (addBtn) {
-              e.preventDefault();
-              e.stopImmediatePropagation();
-              addToDemoCart(addBtn.dataset.itemId);
-              return;
-            }
-
-            const checkoutBtn = e.target.closest('.snipcart-checkout');
-            if (checkoutBtn) {
-              e.preventDefault();
-              e.stopImmediatePropagation();
-              openCartDrawer();
-            }
-          }, true);
-        }
-      }
-
-      /* -------------------------------------------------------------------
-         5. TOAST NOTIFICATION HELPER
-      -------------------------------------------------------------------- */
+      /* -----------------------------------------------------------------
+         TOAST HELPER
+      ------------------------------------------------------------------ */
       let toastTimer = null;
       function showToast(msg) {
         const toast = document.getElementById('toast-notification');
         document.getElementById('toast-message').textContent = msg;
-        toast.classList.remove('opacity-0', 'translate-y-2');
-        toast.classList.add('opacity-100', 'translate-y-0');
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
-          toast.classList.remove('opacity-100', 'translate-y-0');
-          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
         }, 2800);
       }
 
-      /* -------------------------------------------------------------------
-         6. RENDER STOREFRONT PRODUCTS (ALWAYS VALID SNIPCART V3 MARKUP)
-      -------------------------------------------------------------------- */
+      /* -----------------------------------------------------------------
+         RENDER 5 BASEBALL SIZE & PRICING TIER CARDS
+      ------------------------------------------------------------------ */
+      function renderBaseballTiers() {
+        const grid = document.getElementById('baseball-tiers-grid');
+        grid.innerHTML = SITE_CONFIG.BASEBALL_TIERS.map(tier => {
+          const prod = SITE_CONFIG.PRODUCTS.find(p => p.id === tier.id);
+          return `
+            <article class="rounded-2xl border ${tier.featured ? 'border-stitchCrimson ring-1 ring-stitchCrimson/25 bg-white shadow-md' : 'border-slate-200 bg-canvas'} p-5 flex flex-col justify-between space-y-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="px-2 py-0.5 rounded-full ${tier.featured ? 'bg-stitchCrimson text-white' : 'bg-slate-200/80 text-slate-700'} text-[10px] font-semibold uppercase tracking-wider">${tier.tag}</span>
+                  <span class="text-[11px] font-mono text-slate-500">${tier.metric}</span>
+                </div>
+                <h4 class="font-display text-xl font-bold text-obsidian">${tier.height}</h4>
+
+                <div class="mt-3 space-y-1.5 text-sm border-t border-slate-200/80 pt-3">
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-600 text-xs">Unpainted</span>
+                    <span class="font-display font-bold text-obsidian">$${tier.unpainted}</span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="text-slate-600 text-xs">Hand-Painted <span class="text-stitchCrimson">(+$${tier.paintAdd})</span></span>
+                    <span class="font-display font-bold text-stitchCrimson">$${tier.painted}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2">
+                <button
+                  type="button"
+                  data-jump-baseball="${tier.sizeKey}"
+                  class="w-full py-2 px-3 rounded-xl bg-obsidian text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
+                >
+                  Upload Photos for This Size
+                </button>
+                <button
+                  type="button"
+                  class="snipcart-add-item w-full py-2 px-3 rounded-xl border border-slate-300 bg-white text-obsidian text-xs font-semibold hover:border-cyanDeep hover:bg-cyan-50 transition-colors"
+                  data-item-id="${prod.id}"
+                  data-item-name="${prod.name.replace(/"/g, '&quot;')}"
+                  data-item-price="${prod.price.toFixed(2)}"
+                  data-item-url="${SITE_CONFIG.itemUrl}"
+                  data-item-description="${prod.description.replace(/"/g, '&quot;')}"
+                  data-item-image="${prod.image}"
+                  data-item-custom1-name="Painting Commission"
+                  data-item-custom1-options="Raw SLA Print|Painted Commission[+${prod.paintingPrice.toFixed(2)}]"
+                  data-item-custom1-value="Raw SLA Print"
+                >
+                  Order Now
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* -----------------------------------------------------------------
+         RENDER STOREFRONT CATALOG (11 EXACT PRODUCTS)
+      ------------------------------------------------------------------ */
       function renderProducts() {
         const grid = document.getElementById('product-grid');
         const filtered = activeShopCategory === 'All'
-          ? activeProducts
-          : activeProducts.filter(p => p.category === activeShopCategory);
+          ? SITE_CONFIG.PRODUCTS
+          : SITE_CONFIG.PRODUCTS.filter(p => p.category === activeShopCategory);
 
         grid.innerHTML = filtered.map(product => {
-          const fee = Number(product.paintingFee ?? 35);
-          const isPainted = !!paintToggleState[product.id];
-          const displayPrice = Number(product.basePrice) + (isPainted ? fee : 0);
-          const custom1Options = `Raw SLA Print|Painted Commission[+${fee.toFixed(2)}]`;
-          const custom1Value = isPainted ? 'Painted Commission' : 'Raw SLA Print';
-          const itemUrl = SITE_CONFIG.itemUrl || '/';
+          const hasPainting = Number(product.paintingPrice) > 0;
+          const isPainted = hasPainting && !!paintToggleState[product.id];
+          const displayPrice = Number(product.price) + (isPainted ? Number(product.paintingPrice) : 0);
+          const isBaseball = product.category === 'Baseball Miniatures';
+          const escapedName = product.name.replace(/"/g, '&quot;');
+          const escapedDesc = product.description.replace(/"/g, '&quot;');
+
+          const customAttrs = hasPainting
+            ? `data-item-custom1-name="Painting Commission"
+               data-item-custom1-options="Raw SLA Print|Painted Commission[+${product.paintingPrice.toFixed(2)}]"
+               data-item-custom1-value="${isPainted ? 'Painted Commission' : 'Raw SLA Print'}"`
+            : '';
 
           return `
-            <article class="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden hover:border-cyanDeep/60 hover:shadow-lg hover:shadow-slate-200/60 transition-all flex flex-col">
+            <article class="group bg-white rounded-2xl border ${isBaseball ? 'border-red-200/90' : 'border-slate-200'} overflow-hidden hover:border-cyanDeep/70 hover:shadow-lg transition-all flex flex-col">
               <div class="relative aspect-[4/3] bg-obsidian overflow-hidden">
-                ${renderArtwork(product.image, product.name)}
-                ${product.badge ? `
-                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 backdrop-blur-sm border border-white/10 text-[11px] font-medium text-cyanElectric">
-                    ${product.badge}
-                  </span>
-                ` : ''}
+                <img
+                  src="${product.image}"
+                  alt="${escapedName}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src=window.getStudioFallbackSvg('${product.fallbackKey}','${escapedName}');"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${isBaseball ? 'bg-stitchCrimson/90 text-white' : 'bg-obsidian/85 text-cyanElectric border border-white/10'} text-[11px] font-semibold">
+                  ${product.category}
+                </span>
               </div>
 
               <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div>
-                  <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${product.category}</p>
-                  <h3 class="font-display font-bold text-obsidian text-base mt-1 leading-snug">${product.name}</h3>
-                  <p class="text-[11px] font-medium text-cyanDeep mt-1">${product.scale}</p>
-                  <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${product.description}</p>
+                  <h3 class="font-display font-bold text-obsidian text-base leading-snug">${product.name}</h3>
+                  <p class="text-[11px] font-semibold text-cyanDeep mt-1">${product.scale}</p>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">${product.description}</p>
                 </div>
 
                 <div class="pt-3 border-t border-slate-100 space-y-3">
-                  <label class="flex items-center justify-between gap-2 cursor-pointer select-none rounded-xl px-3 py-2 ${isPainted ? 'bg-cyan-50 border border-cyanDeep/35' : 'bg-slate-50 border border-slate-200/80'} transition-colors">
-                    <span class="text-xs font-medium ${isPainted ? 'text-obsidian' : 'text-slate-600'}">
-                      Add Painting Commission <span class="text-cyanDeep font-semibold">(+$${fee})</span>
-                    </span>
-                    <input
-                      type="checkbox"
-                      data-paint-toggle="${product.id}"
-                      ${isPainted ? 'checked' : ''}
-                      class="w-4 h-4 rounded border-slate-300 text-cyanDeep focus:ring-cyanElectric cursor-pointer"
-                    />
-                  </label>
+                  ${hasPainting ? `
+                    <label class="flex items-center justify-between gap-2 cursor-pointer select-none rounded-xl px-3 py-2 ${isPainted ? 'bg-red-50 border border-stitchCrimson/40' : 'bg-slate-50 border border-slate-200'} transition-colors">
+                      <span class="text-xs font-medium ${isPainted ? 'text-obsidian' : 'text-slate-600'}">
+                        Hand-Painted Finish <span class="${isPainted ? 'text-stitchCrimson' : 'text-cyanDeep'} font-semibold">(+$${product.paintingPrice.toFixed(0)})</span>
+                      </span>
+                      <input
+                        type="checkbox"
+                        data-paint-toggle="${product.id}"
+                        ${isPainted ? 'checked' : ''}
+                        class="w-4 h-4 rounded border-slate-300 accent-stitchCrimson cursor-pointer"
+                      />
+                    </label>
+                  ` : ''}
 
                   <div class="flex items-center justify-between gap-3 pt-1">
                     <div>
-                      <span class="block font-display text-xl font-bold text-obsidian">$${displayPrice.toFixed(0)}</span>
-                      <span class="block text-[10px] text-slate-400">${isPainted ? 'Includes Studio Paint' : 'Raw SLA Resin'}</span>
+                      <span class="block font-display text-xl font-bold text-obsidian">$${displayPrice.toFixed(2)}</span>
+                      <span class="block text-[10px] text-slate-500">${isPainted ? 'Includes Hand-Painted Finish' : 'Raw 16K SLA Unpainted'}</span>
                     </div>
                     <button
                       type="button"
                       class="snipcart-add-item px-4 py-2.5 rounded-xl bg-obsidian text-white text-xs font-semibold hover:bg-cyanElectric hover:text-obsidian transition-colors"
                       data-item-id="${product.id}"
-                      data-item-name="${product.name}"
-                      data-item-price="${Number(product.basePrice).toFixed(2)}"
-                      data-item-url="${itemUrl}"
-                      data-item-description="${product.description}"
-                      data-item-custom1-name="Painting Commission"
-                      data-item-custom1-options="${custom1Options}"
-                      data-item-custom1-value="${custom1Value}"
+                      data-item-name="${escapedName}"
+                      data-item-price="${product.price.toFixed(2)}"
+                      data-item-url="${SITE_CONFIG.itemUrl}"
+                      data-item-description="${escapedDesc}"
+                      data-item-image="${product.image}"
+                      ${customAttrs}
                     >
                       Add to Cart
                     </button>
@@ -1413,312 +1359,157 @@
         }).join('');
       }
 
-      /* -------------------------------------------------------------------
-         7. DEMO CART LOGIC (Slide-Over Drawer)
-      -------------------------------------------------------------------- */
-      function addToDemoCart(productId) {
-        const product = activeProducts.find(p => p.id === productId);
-        if (!product) return;
-        const painted = !!paintToggleState[productId];
-        const paintFee = painted ? Number(product.paintingFee ?? 35) : 0;
-        const key = `${product.id}__${painted ? 'painted' : 'raw'}`;
-        const existing = demoCart.find(i => i.key === key);
-
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          demoCart.push({
-            key,
-            id: product.id,
-            name: product.name,
-            basePrice: Number(product.basePrice),
-            painted,
-            paintPrice: paintFee,
-            qty: 1,
-            image: product.image
-          });
-        }
-        renderDemoCart();
-        showToast(`${product.name}${painted ? ' (Painted)' : ''} added to cart`);
-      }
-
-      function renderDemoCart() {
-        const container = document.getElementById('cart-items-container');
-        const badge = document.getElementById('header-cart-badge');
-        const headerTotal = document.getElementById('header-cart-total');
-        const drawerCount = document.getElementById('cart-drawer-count');
-        const baseSubEl = document.getElementById('cart-base-subtotal');
-        const paintSubEl = document.getElementById('cart-paint-subtotal');
-        const totalEl = document.getElementById('cart-total');
-        const checkoutBtn = document.getElementById('demo-checkout-btn');
-
-        const totalQty = demoCart.reduce((sum, i) => sum + i.qty, 0);
-        const baseSub = demoCart.reduce((sum, i) => sum + i.basePrice * i.qty, 0);
-        const paintSub = demoCart.reduce((sum, i) => sum + i.paintPrice * i.qty, 0);
-        const grandTotal = baseSub + paintSub;
-
-        if (!isSnipcartLive()) {
-          badge.textContent = totalQty;
-          if (headerTotal) headerTotal.textContent = `$${grandTotal.toFixed(2)}`;
-        }
-        drawerCount.textContent = `${totalQty} ${totalQty === 1 ? 'item' : 'items'} selected`;
-        baseSubEl.textContent = `$${baseSub.toFixed(2)}`;
-        paintSubEl.textContent = `$${paintSub.toFixed(2)}`;
-        totalEl.textContent = `$${grandTotal.toFixed(2)}`;
-        checkoutBtn.disabled = demoCart.length === 0;
-
-        if (demoCart.length === 0) {
-          container.innerHTML = `
-            <div class="h-full flex flex-col items-center justify-center text-center py-14 space-y-3">
-              <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-              </div>
-              <p class="font-display font-bold text-obsidian">Your cart is empty</p>
-              <p class="text-xs text-slate-500 max-w-xs">Add miniatures or models from the storefront and toggle studio painting on any item.</p>
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = demoCart.map(item => {
-          const unit = item.basePrice + item.paintPrice;
-          return `
-            <div class="flex gap-4 p-3.5 rounded-xl border border-slate-200 bg-white">
-              <div class="w-20 h-16 rounded-lg overflow-hidden bg-obsidian flex-shrink-0">
-                ${renderArtwork(item.image, item.name)}
-              </div>
-              <div class="flex-1 min-w-0">
-                <div class="flex items-start justify-between gap-2">
-                  <h4 class="font-display font-bold text-sm text-obsidian truncate">${item.name}</h4>
-                  <button type="button" data-cart-remove="${item.key}" class="text-xs text-slate-400 hover:text-rose-600" aria-label="Remove">✕</button>
-                </div>
-                <div class="mt-1">
-                  ${item.painted
-                    ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-cyan-50 text-cyanDeep text-[11px] font-semibold">+ Painted Commission ($${item.paintPrice})</span>`
-                    : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-medium">Raw SLA Resin</span>`
-                  }
-                </div>
-                <div class="mt-3 flex items-center justify-between">
-                  <div class="inline-flex items-center rounded-lg border border-slate-200">
-                    <button type="button" data-cart-minus="${item.key}" class="px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100">−</button>
-                    <span class="px-2.5 py-1 text-xs font-semibold text-obsidian">${item.qty}</span>
-                    <button type="button" data-cart-plus="${item.key}" class="px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100">+</button>
-                  </div>
-                  <span class="font-display font-bold text-sm text-obsidian">$${(unit * item.qty).toFixed(2)}</span>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      function openCartDrawer() {
-        document.getElementById('cart-backdrop').classList.remove('hidden');
-        document.getElementById('cart-drawer').classList.remove('translate-x-full');
-      }
-      function closeCartDrawer() {
-        document.getElementById('cart-backdrop').classList.add('hidden');
-        document.getElementById('cart-drawer').classList.add('translate-x-full');
-      }
-
-      /* -------------------------------------------------------------------
-         8. NETLIFY FORMS PHOTO-TO-3D STUDIO (3 SLOTS + 8 MB METER)
-      -------------------------------------------------------------------- */
-      const MAX_BYTES = 8 * 1024 * 1024;       // 8.0 MB Netlify total request cap
-      const WARN_BYTES = 7.5 * 1024 * 1024;    // 7.5 MB warning threshold
-      const slotFiles = { front: null, side: null, extra: null };
-      let samplePreviewLoaded = false;
-
-      function formatBytes(bytes) {
-        if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-      }
-
-      function updateCombinedSizeMeter() {
-        const totalBytes = Object.values(slotFiles).reduce((sum, f) => sum + (f ? f.size : 0), 0);
-        const totalMB = (totalBytes / (1024 * 1024)).toFixed(2);
-        const pct = Math.min(100, (totalBytes / MAX_BYTES) * 100);
-
-        const label = document.getElementById('upload-size-label');
-        const bar = document.getElementById('upload-size-bar');
-        const warning = document.getElementById('upload-size-warning');
-
-        label.textContent = `${totalMB} MB / 8.00 MB`;
-        bar.style.width = `${pct}%`;
-
-        if (totalBytes > MAX_BYTES) {
-          bar.className = 'h-full bg-rose-600 rounded-full transition-all duration-300';
-          label.className = 'font-mono font-semibold text-rose-600';
-          warning.textContent = 'Total upload exceeds the 8.00 MB limit. Please remove or resize an image before submitting.';
-          warning.className = 'text-xs font-medium text-rose-600';
-        } else if (totalBytes > WARN_BYTES) {
-          bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-300';
-          label.className = 'font-mono font-semibold text-amber-700';
-          warning.textContent = 'Combined uploads exceed 7.50 MB (Netlify cap is 8.00 MB). Consider smaller photos for faster upload.';
-          warning.className = 'text-xs font-medium text-amber-700';
-        } else {
-          bar.className = 'h-full bg-cyanDeep rounded-full transition-all duration-300';
-          label.className = 'font-mono font-semibold text-slate-700';
-          warning.className = 'hidden text-xs font-medium text-amber-700';
-        }
-
-        return totalBytes;
-      }
-
-      function assignFileToSlot(slot, file) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('Please select a valid JPG, PNG, or WEBP image.');
-          return;
-        }
-        if (slot === 'front') samplePreviewLoaded = false;
-        slotFiles[slot] = file;
-
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          document.getElementById(`img-${slot}`).src = e.target.result;
-          document.getElementById(`name-${slot}`).textContent = file.name;
-          document.getElementById(`size-${slot}`).textContent = formatBytes(file.size);
-          document.getElementById(`empty-${slot}`).classList.add('hidden');
-          document.getElementById(`preview-${slot}`).classList.remove('hidden');
-          updateCombinedSizeMeter();
-        };
-        reader.readAsDataURL(file);
-      }
-
-      function clearSlot(slot) {
-        slotFiles[slot] = null;
-        if (slot === 'front') samplePreviewLoaded = false;
-        document.getElementById(`photo-${slot}`).value = '';
-        document.getElementById(`img-${slot}`).src = '';
-        document.getElementById(`empty-${slot}`).classList.remove('hidden');
-        document.getElementById(`preview-${slot}`).classList.add('hidden');
-        updateCombinedSizeMeter();
-      }
-
-      function loadSamplePreview() {
-        const sampleSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180"><rect width="220" height="180" fill="#0B0D12"/><circle cx="110" cy="68" r="32" fill="#CBD5E1"/><path d="M56 164C60 124 82 108 110 108C138 108 160 124 164 164Z" fill="#94A3B8"/><rect x="85" y="60" width="50" height="9" rx="4" fill="#00E5FF"/><text x="110" y="174" text-anchor="middle" fill="#00E5FF" font-family="sans-serif" font-size="10">SAMPLE FRONT REFERENCE</text></svg>`;
-        const dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sampleSvg);
-        samplePreviewLoaded = true;
-        slotFiles.front = { name: 'sample-front-portrait.png', size: 245 * 1024, isSample: true };
-
-        document.getElementById('img-front').src = dataUri;
-        document.getElementById('name-front').textContent = 'sample-front-portrait.png';
-        document.getElementById('size-front').textContent = '245 KB (Sample)';
-        document.getElementById('empty-front').classList.add('hidden');
-        document.getElementById('preview-front').classList.remove('hidden');
-        updateCombinedSizeMeter();
-        showToast('Sample reference loaded into Primary / Front slot');
-      }
-
-      function updateQuoteEstimator() {
-        const scale = document.getElementById('target-scale').value;
-        const finish = document.getElementById('finish-option').value;
-
-        const scaleBase = {
-          '32mm Tabletop': 65,
-          '75mm Collector': 85,
-          '150mm Display Bust': 125,
-          'Custom Business Prototype': 155
-        };
-        const finishAdd = finish === 'Pro Painted Commission' ? 55 : 0;
-        const low = (scaleBase[scale] || 85) + finishAdd;
-        const high = low + (scale === 'Custom Business Prototype' ? 65 : 30);
-        const rangeText = `$${low} – $${high}`;
-
-        document.getElementById('live-estimate-display').textContent = rangeText;
-        document.getElementById('estimated-quote-input').value = rangeText;
-        document.getElementById('live-estimate-note').textContent =
-          finish === 'Pro Painted Commission'
-            ? 'Includes digital 3D sculpt proof, 8K SLA print & Pro Painted Commission'
-            : 'Includes digital 3D sculpt proof + 8K SLA print';
-      }
-
-      function isLiveHostedDomain() {
-        const host = window.location.hostname || '';
-        const proto = window.location.protocol || '';
-        const isLocal = !host || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
-        const isPreviewProto = proto === 'file:' || proto === 'blob:' || proto === 'about:' || proto === 'data:';
-        return !isLocal && !isPreviewProto && window.location.href !== 'about:srcdoc';
-      }
-
-      /* -------------------------------------------------------------------
-         9. RENDER PORTFOLIO & LIGHTBOX
-      -------------------------------------------------------------------- */
+      /* -----------------------------------------------------------------
+         RENDER FILTERABLE PORTFOLIO GALLERY
+      ------------------------------------------------------------------ */
       function renderPortfolio() {
         const grid = document.getElementById('portfolio-grid');
         const filtered = activePortfolioFilter === 'All'
           ? SITE_CONFIG.PORTFOLIO
           : SITE_CONFIG.PORTFOLIO.filter(item => item.category === activePortfolioFilter);
 
-        grid.innerHTML = filtered.map(item => `
-          <article
-            data-lightbox-id="${item.id}"
-            class="group cursor-pointer rounded-2xl border border-slate-200/90 bg-white overflow-hidden hover:border-cyanDeep/60 hover:shadow-xl hover:shadow-slate-200/60 transition-all"
-          >
-            <div class="relative aspect-[4/3] bg-obsidian overflow-hidden">
-              <div class="w-full h-full group-hover:scale-105 transition-transform duration-500">
-                ${renderArtwork(item.image, item.title)}
+        grid.innerHTML = filtered.map(item => {
+          const isBaseball = item.category === 'Baseball Figures';
+          const escapedTitle = item.title.replace(/"/g, '&quot;');
+          return `
+            <article class="group rounded-2xl border ${isBaseball ? 'border-red-200' : 'border-slate-200'} bg-white overflow-hidden hover:border-cyanDeep/60 hover:shadow-lg transition-all flex flex-col">
+              <div class="relative aspect-[4/3] bg-obsidian overflow-hidden">
+                <img
+                  src="${item.image}"
+                  alt="${escapedTitle}"
+                  loading="lazy"
+                  onerror="this.onerror=null;this.src=window.getStudioFallbackSvg('${item.fallbackKey}','${escapedTitle}');"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full ${isBaseball ? 'bg-stitchCrimson/90 text-white' : 'bg-obsidian/85 text-cyanElectric border border-white/10'} text-[11px] font-semibold">
+                  ${item.category}
+                </span>
               </div>
-              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
-              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-obsidian/85 border border-white/10 text-[11px] font-medium text-cyanElectric">
-                ${item.category}
-              </span>
-              <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/10 backdrop-blur-sm text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">
-                Inspect Specs →
-              </span>
-            </div>
-            <div class="p-5">
-              <h3 class="font-display font-bold text-obsidian text-base group-hover:text-cyanDeep transition-colors">${item.title}</h3>
-              <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.description}</p>
-            </div>
-          </article>
-        `).join('');
+              <div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+                <div>
+                  <h3 class="font-display font-bold text-obsidian text-sm leading-snug">${item.title}</h3>
+                  <p class="text-[11px] font-medium text-cyanDeep mt-1">${item.specs}</p>
+                  <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${item.description}</p>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
       }
 
-      function openLightbox(id) {
-        const item = SITE_CONFIG.PORTFOLIO.find(p => p.id === id);
-        if (!item) return;
+      /* -----------------------------------------------------------------
+         PHOTO-TO-3D STUDIO: ESTIMATOR & UPLOAD VALIDATION
+      ------------------------------------------------------------------ */
+      const SIZE_PRICING = {
+        '4in': { label: '4" Figure', raw: 75, painted: 175 },
+        '6in': { label: '6" Figure', raw: 100, painted: 200 },
+        '8in': { label: '8" Figure', raw: 150, painted: 275 },
+        '10in': { label: '10" Figure', raw: 175, painted: 325 },
+        '12in': { label: '12" Figure', raw: 250, painted: 400 },
+        '100mm-bust': { label: '100mm Display Bust', raw: 85, painted: 185 }
+      };
 
-        document.getElementById('lightbox-artwork').innerHTML = `<div class="w-full max-w-sm">${renderArtwork(item.image, item.title)}</div>`;
-        document.getElementById('lightbox-category').textContent = item.category;
-        document.getElementById('lightbox-title').textContent = item.title;
-        document.getElementById('lightbox-desc').textContent = item.description;
-        document.getElementById('lightbox-specs').innerHTML = `
-          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium">Material: ${item.material}</span>
-          <span class="px-3 py-1 rounded-full bg-cyan-50 text-cyanDeep text-xs font-semibold">Finish: ${item.finish}</span>
-        `;
-
-        const modal = document.getElementById('lightbox-modal');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeLightbox() {
-        const modal = document.getElementById('lightbox-modal');
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      /* -------------------------------------------------------------------
-         10. EVENT WIRING & INITIALIZATION
-      -------------------------------------------------------------------- */
-      document.addEventListener('DOMContentLoaded', () => {
-        initCheckoutMode();
-        renderProducts();
-        renderDemoCart();
-        renderPortfolio();
-        updateQuoteEstimator();
-        tryLoadExternalProducts();
-
-        // Dismissible Snipcart Preview Status Bar
-        const dismissBannerBtn = document.getElementById('dismiss-preview-banner-btn');
-        if (dismissBannerBtn) {
-          dismissBannerBtn.addEventListener('click', () => {
-            document.getElementById('snipcart-preview-banner').classList.add('hidden');
-          });
+      function syncProjectTypeFields() {
+        const type = document.getElementById('project-type').value;
+        const panel = document.getElementById('baseball-details-panel');
+        if (type === 'Youth Baseball Action Figure') {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
         }
+      }
+
+      function updateEstimator() {
+        const sizeKey = document.getElementById('figure-size').value;
+        const finishRadio = document.querySelector('input[name="finish_option"]:checked');
+        const isPainted = finishRadio && finishRadio.value === 'Full Hand-Painted Finish';
+        const tier = SIZE_PRICING[sizeKey] || SIZE_PRICING['8in'];
+        const total = isPainted ? tier.painted : tier.raw;
+
+        document.getElementById('live-estimate-display').textContent = `$${total.toFixed(2)}`;
+        document.getElementById('estimated-price-input').value = `$${total.toFixed(2)}`;
+        document.getElementById('live-estimate-note').textContent =
+          `${tier.label} · ${isPainted ? 'Full Hand-Painted Finish' : 'Raw 16K SLA Unpainted'}`;
+      }
+
+      function formatMB(bytes) {
+        return `${(bytes / 1_000_000).toFixed(2)} MB`;
+      }
+
+      function handleFileSlot(slot, file) {
+        const errEl = document.getElementById(`error-${slot}`);
+        errEl.classList.add('hidden');
+        errEl.textContent = '';
+
+        if (!file) {
+          clearSlot(slot);
+          return;
+        }
+        const isHeic = /\.(heic|heif)$/i.test(file.name);
+        if (!file.type.startsWith('image/') && !isHeic) {
+          clearSlot(slot);
+          errEl.textContent = 'Unsupported file type. Use JPG, PNG, WEBP, or HEIC.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const otherBytes = Object.entries(slotFiles).reduce((total, [key, selected]) =>
+          key === slot ? total : total + (selected?.size ?? 0), 0);
+        if (file.size + otherBytes > MAX_PHOTO_BYTES) {
+          clearSlot(slot);
+          errEl.textContent = 'Photos must be 7.5 MB or less combined. Please choose a smaller photo.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        slotFiles[slot] = file;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          if (slotFiles[slot] !== file) return;
+          const imgEl = document.getElementById(`img-${slot}`);
+          const metaEl = document.getElementById(`meta-${slot}`);
+          imgEl.src = e.target.result;
+          document.getElementById(`name-${slot}`).textContent = file.name;
+          metaEl.textContent = formatMB(file.size);
+
+          const probe = new Image();
+          probe.onload = function () {
+            if (slotFiles[slot] !== file) return;
+            metaEl.textContent = `${formatMB(file.size)} · ${probe.naturalWidth} × ${probe.naturalHeight} px`;
+          };
+          probe.src = e.target.result;
+
+          document.getElementById(`empty-${slot}`).classList.add('hidden');
+          document.getElementById(`preview-${slot}`).classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function clearSlot(slot) {
+        slotFiles[slot] = null;
+        document.getElementById(`photo-${slot}`).value = '';
+        document.getElementById(`img-${slot}`).src = '';
+        document.getElementById(`empty-${slot}`).classList.remove('hidden');
+        document.getElementById(`preview-${slot}`).classList.add('hidden');
+        document.getElementById(`error-${slot}`).classList.add('hidden');
+      }
+
+      function isLiveHostedDomain() {
+        const host = window.location.hostname || '';
+        const proto = window.location.protocol || '';
+        const isLocal = !host || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local');
+        const isPreview = proto === 'file:' || proto === 'blob:' || proto === 'about:' || proto === 'data:';
+        return !isLocal && !isPreview && window.location.href !== 'about:srcdoc';
+      }
+
+      /* -----------------------------------------------------------------
+         EVENT WIRING
+      ------------------------------------------------------------------ */
+      document.addEventListener('DOMContentLoaded', () => {
+        renderBaseballTiers();
+        renderProducts();
+        renderPortfolio();
+        syncProjectTypeFields();
+        updateEstimator();
 
         // Mobile Navigation
         const mobileMenu = document.getElementById('mobile-menu');
@@ -1729,21 +1520,36 @@
           link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // Shop Category Filter Pills
+        // Smooth-scroll Jump Buttons to Photo-to-3D Studio with Baseball + Size Pre-Selected
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-jump-baseball]');
+          if (!btn) return;
+          const sizeKey = btn.dataset.jumpBaseball || '8in';
+          document.getElementById('project-type').value = 'Youth Baseball Action Figure';
+          if (SIZE_PRICING[sizeKey]) {
+            document.getElementById('figure-size').value = sizeKey;
+          }
+          syncProjectTypeFields();
+          updateEstimator();
+          document.getElementById('photo-to-3d').scrollIntoView({ behavior: 'smooth' });
+          showToast(`Selected Youth Baseball (${SIZE_PRICING[sizeKey]?.label || '8" Figure'})`);
+        });
+
+        // Storefront Category Filters
         document.getElementById('shop-filters').addEventListener('click', (e) => {
           const btn = e.target.closest('.shop-filter-btn');
           if (!btn) return;
           activeShopCategory = btn.dataset.category;
           document.querySelectorAll('.shop-filter-btn').forEach(b => {
             b.classList.remove('bg-obsidian', 'text-white');
-            b.classList.add('bg-slate-100', 'text-slate-600');
+            b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
           });
-          btn.classList.remove('bg-slate-100', 'text-slate-600');
+          btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
           btn.classList.add('bg-obsidian', 'text-white');
           renderProducts();
         });
 
-        // Product Grid Event Delegation (Painting Toggle updates price & data-item-custom1-value)
+        // Storefront Hand-Painted Toggle
         document.getElementById('product-grid').addEventListener('change', (e) => {
           const toggle = e.target.closest('[data-paint-toggle]');
           if (!toggle) return;
@@ -1751,61 +1557,28 @@
           renderProducts();
         });
 
-        // Demo Cart Drawer Controls
-        document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
-        document.getElementById('cart-backdrop').addEventListener('click', closeCartDrawer);
-        document.getElementById('cart-items-container').addEventListener('click', (e) => {
-          const minus = e.target.closest('[data-cart-minus]');
-          const plus = e.target.closest('[data-cart-plus]');
-          const remove = e.target.closest('[data-cart-remove]');
-          if (minus) {
-            const item = demoCart.find(i => i.key === minus.dataset.cartMinus);
-            if (item) {
-              item.qty -= 1;
-              if (item.qty <= 0) demoCart = demoCart.filter(i => i.key !== item.key);
-              renderDemoCart();
-            }
-          }
-          if (plus) {
-            const item = demoCart.find(i => i.key === plus.dataset.cartPlus);
-            if (item) {
-              item.qty += 1;
-              renderDemoCart();
-            }
-          }
-          if (remove) {
-            demoCart = demoCart.filter(i => i.key !== remove.dataset.cartRemove);
-            renderDemoCart();
-          }
+        // Portfolio Category Filters
+        document.getElementById('portfolio-filters').addEventListener('click', (e) => {
+          const btn = e.target.closest('.portfolio-filter-btn');
+          if (!btn) return;
+          activePortfolioFilter = btn.dataset.filter;
+          document.querySelectorAll('.portfolio-filter-btn').forEach(b => {
+            b.classList.remove('bg-obsidian', 'text-white');
+            b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+          });
+          btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-700');
+          btn.classList.add('bg-obsidian', 'text-white');
+          renderPortfolio();
         });
 
-        // Demo Checkout Confirmation
-        document.getElementById('demo-checkout-btn').addEventListener('click', () => {
-          if (demoCart.length === 0) return;
-          const total = demoCart.reduce((sum, i) => sum + (i.basePrice + i.paintPrice) * i.qty, 0);
-          const count = demoCart.reduce((sum, i) => sum + i.qty, 0);
-          const orderNum = 'RCM-ORD-' + Math.floor(1000 + Math.random() * 9000);
-
-          document.getElementById('checkout-order-id').textContent = orderNum;
-          document.getElementById('checkout-summary-text').textContent =
-            `Preview order for ${count} ${count === 1 ? 'item' : 'items'} totaling $${total.toFixed(2)}. Paste your real Snipcart Public API Key into window.SnipcartSettings in <head> to activate live payments.`;
-
-          closeCartDrawer();
-          demoCart = [];
-          renderDemoCart();
-
-          const modal = document.getElementById('checkout-modal');
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
+        // Photo-to-3D Form Listeners
+        document.getElementById('project-type').addEventListener('change', syncProjectTypeFields);
+        document.getElementById('figure-size').addEventListener('change', updateEstimator);
+        document.querySelectorAll('input[name="finish_option"]').forEach(r => {
+          r.addEventListener('change', updateEstimator);
         });
 
-        document.getElementById('close-checkout-modal-btn').addEventListener('click', () => {
-          const modal = document.getElementById('checkout-modal');
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        });
-
-        // 3-Slot Photo-to-3D Upload Dropzones
+        // 3 Upload Dropzones
         document.querySelectorAll('.upload-dropzone').forEach(zone => {
           const slot = zone.dataset.slot;
           const input = document.getElementById(`photo-${slot}`);
@@ -1816,9 +1589,7 @@
           });
 
           input.addEventListener('change', (e) => {
-            if (e.target.files && e.target.files[0]) {
-              assignFileToSlot(slot, e.target.files[0]);
-            }
+            handleFileSlot(slot, e.target.files?.[0]);
           });
 
           zone.addEventListener('dragover', (e) => {
@@ -1834,13 +1605,16 @@
             e.preventDefault();
             zone.classList.remove('border-cyanDeep', 'bg-cyan-50/50');
             if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-              // Sync dropped file into the actual <input type="file"> for Netlify FormData
               try {
                 const dt = new DataTransfer();
                 dt.items.add(e.dataTransfer.files[0]);
                 input.files = dt.files;
-              } catch (_err) { /* Older browser fallback */ }
-              assignFileToSlot(slot, e.dataTransfer.files[0]);
+                handleFileSlot(slot, input.files[0]);
+              } catch (_err) {
+                const errEl = document.getElementById(`error-${slot}`);
+                errEl.textContent = 'Drag and drop failed. Select the photo from your device instead.';
+                errEl.classList.remove('hidden');
+              }
             }
           });
         });
@@ -1852,11 +1626,7 @@
           });
         });
 
-        document.getElementById('load-sample-preview-btn').addEventListener('click', loadSamplePreview);
-        document.getElementById('target-scale').addEventListener('change', updateQuoteEstimator);
-        document.getElementById('finish-option').addEventListener('change', updateQuoteEstimator);
-
-        // Photo-to-3D Netlify Form Submission Handler
+        // Netlify Form Submit Handler
         document.getElementById('photo-to-3d-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const form = e.currentTarget;
@@ -1865,55 +1635,45 @@
 
           const name = document.getElementById('customer-name').value.trim();
           const email = document.getElementById('customer-email').value.trim();
-          const totalBytes = updateCombinedSizeMeter();
 
-          if (!slotFiles.front && !samplePreviewLoaded) {
-            errEl.textContent = 'Please upload a Primary / Front photo (or click "Load Sample Preview" to test).';
-            errEl.classList.remove('hidden');
-            return;
-          }
-          if (totalBytes > MAX_BYTES) {
-            errEl.textContent = 'Combined upload size exceeds Netlify’s 8.00 MB limit. Please use smaller image files.';
+          if (!slotFiles['1']) {
+            errEl.textContent = 'Please upload at least one Primary Action photo.';
             errEl.classList.remove('hidden');
             return;
           }
           if (!name || !email || !email.includes('@')) {
-            errEl.textContent = 'Please enter your name and a valid email address so we can send your 3D sculpt proof.';
+            errEl.textContent = 'Please enter your name and a valid email address.';
             errEl.classList.remove('hidden');
             return;
           }
 
           errEl.classList.add('hidden');
-          const quote = document.getElementById('estimated-quote-input').value;
+          const quote = document.getElementById('estimated-price-input').value;
           const refId = 'RCM-3D-' + Math.floor(1000 + Math.random() * 9000);
 
           if (isLiveHostedDomain()) {
-            // Production Netlify Forms POST
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Uploading to Studio...';
+            submitBtn.textContent = 'Uploading Photos...';
             try {
-              const formData = new FormData(form);
-              const response = await fetch('/', { method: 'POST', body: formData });
-              if (!response.ok) throw new Error('Netlify form upload failed');
-
+              const res = await fetch('/', { method: 'POST', body: new FormData(form) });
+              if (!res.ok) throw new Error('Upload failed');
               document.getElementById('photo-confirmation-ref').textContent = refId;
               document.getElementById('photo-confirmation-text').textContent =
-                `Thanks, ${name}! Your reference photos and quote estimate (${quote}) have been uploaded. We will email your 3D proof to ${email} within 2–4 business days.`;
+                `Thanks, ${name}! Your photos and estimate (${quote}) have been received. We will email your 3D sculpt proof to ${email} within 2–4 business days.`;
               form.classList.add('hidden');
               document.getElementById('photo-confirmation-panel').classList.remove('hidden');
-              showToast('Photos uploaded to Robocop Miniatures!');
+              showToast('Photo request submitted!');
             } catch (_err) {
-              errEl.textContent = 'Upload failed. Please verify your connection or try slightly smaller image files.';
+              errEl.textContent = 'Upload failed. Please check your connection and try again.';
               errEl.classList.remove('hidden');
             } finally {
               submitBtn.disabled = false;
               submitBtn.textContent = 'Submit Photo Request';
             }
           } else {
-            // Local / Preview Mode Confirmation
             document.getElementById('photo-confirmation-ref').textContent = refId;
             document.getElementById('photo-confirmation-text').textContent =
-              `Preview confirmed for ${name} (${quote} est.). Once hosted on Netlify, this form will automatically upload your photos and email notifications to your studio inbox.`;
+              `Preview confirmed for ${name} (${quote} est.). No photos were submitted in this local preview.`;
             form.classList.add('hidden');
             document.getElementById('photo-confirmation-panel').classList.remove('hidden');
             showToast('Preview intake confirmed!');
@@ -1922,37 +1682,11 @@
 
         document.getElementById('photo-reset-btn').addEventListener('click', () => {
           document.getElementById('photo-to-3d-form').reset();
-          ['front', 'side', 'extra'].forEach(clearSlot);
-          updateQuoteEstimator();
+          ['1', '2', '3'].forEach(clearSlot);
+          syncProjectTypeFields();
+          updateEstimator();
           document.getElementById('photo-confirmation-panel').classList.add('hidden');
           document.getElementById('photo-to-3d-form').classList.remove('hidden');
-        });
-
-        // Portfolio Filter & Lightbox
-        document.getElementById('portfolio-filters').addEventListener('click', (e) => {
-          const btn = e.target.closest('.portfolio-filter-btn');
-          if (!btn) return;
-          activePortfolioFilter = btn.dataset.filter;
-          document.querySelectorAll('.portfolio-filter-btn').forEach(b => {
-            b.classList.remove('bg-obsidian', 'text-white');
-            b.classList.add('bg-slate-100', 'text-slate-600');
-          });
-          btn.classList.remove('bg-slate-100', 'text-slate-600');
-          btn.classList.add('bg-obsidian', 'text-white');
-          renderPortfolio();
-        });
-
-        document.getElementById('portfolio-grid').addEventListener('click', (e) => {
-          const card = e.target.closest('[data-lightbox-id]');
-          if (!card) return;
-          openLightbox(card.dataset.lightboxId);
-        });
-
-        document.getElementById('close-lightbox-btn').addEventListener('click', closeLightbox);
-        document.getElementById('close-lightbox-btn-2').addEventListener('click', closeLightbox);
-        document.getElementById('lightbox-cta').addEventListener('click', closeLightbox);
-        document.getElementById('lightbox-modal').addEventListener('click', (e) => {
-          if (e.target.id === 'lightbox-modal') closeLightbox();
         });
       });
     })();
