@@ -503,7 +503,7 @@
 
               <form
                 id="photo-to-3d-form"
-                name="photo-to-3d-quote"
+                name="photo-to-3d-quote" <input type="hidden" name="referral_partner" id="referral-partner-field" value="direct" />
                 method="POST"
                 data-netlify="true"
                 netlify-honeypot="bot-field"
@@ -1691,5 +1691,43 @@
       });
     })();
   </script>
+  <script>
+  (function () {
+    function getCookie(name) {
+      const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
+      return match ? decodeURIComponent(match[2]) : null;
+    }
+
+    const referral = getCookie("rcm_ref");
+    if (!referral) return;
+
+    // 1. Tag Netlify Photo-to-3D / Baseball Quote Form
+    const hiddenField = document.getElementById("referral-partner-field");
+    if (hiddenField) {
+      hiddenField.value = referral;
+    }
+
+    // 2. Tag Snipcart Cart & Order Metadata
+    async function syncSnipcartReferral() {
+      try {
+        await window.Snipcart.api.cart.update({
+          metadata: { referral_partner: referral },
+        });
+      } catch (err) {
+        console.warn("Snipcart referral metadata sync deferred:", err);
+      }
+    }
+
+    document.addEventListener("snipcart.ready", () => {
+      // Attach whenever an item is added so the cart session is guaranteed to exist
+      window.Snipcart.events.on("item.added", syncSnipcartReferral);
+      // Also sync immediately if the visitor already has an active cart
+      const state = window.Snipcart.store.getState();
+      if (state && state.cart && state.cart.token) {
+        syncSnipcartReferral();
+      }
+    });
+  })();
+</script>
 </body>
 </html>
