@@ -1,19 +1,25 @@
 export default async (request, context) => {
   const url = new URL(request.url);
-  const refParam = url.searchParams.get("ref");
-  const existingRef = context.cookies.get("rcm_ref");
 
-  // Optional fallback: map your buddy's website domain if they link without ?ref=
+  // Clean helper: letters, numbers, hyphens, underscores only (max 64 chars)
+  const clean = (val) =>
+    val ? val.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 64) : "";
+
+  // 1. Read URL parameters
+  let partner = clean(url.searchParams.get("ref"));
+  const subId = clean(
+    url.searchParams.get("subid") ||
+      url.searchParams.get("sub_id") ||
+      url.searchParams.get("aff_sub") ||
+      url.searchParams.get("pid") ||
+      url.searchParams.get("utm_content")
+  );
+
+  // 2. Domain fallback: catch clicks from diamondlegends3d.com even without ?ref=
   const partnerDomains = {
-    "buddyswebsite.com": "buddy_site",
+    "diamondlegends3d.com": "diamondlegends3d",
   };
 
-  // Sanitize ?ref= parameter (letters, numbers, hyphens, underscores only)
-  let partner = refParam
-    ? refParam.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "")
-    : "";
-
-  // Fallback to HTTP Referer header if no ?ref= tag was used
   if (!partner) {
     const referer = request.headers.get("referer");
     if (referer) {
@@ -21,25 +27,39 @@ export default async (request, context) => {
         const refHost = new URL(referer).hostname
           .replace(/^www\./, "")
           .toLowerCase();
-        if (partnerDomains[refHost]) {
-          partner = partnerDomains[refHost];
+        for (const [domain, partnerId] of Object.entries(partnerDomains)) {
+          if (refHost === domain || refHost.endsWith("." + domain)) {
+            partner = partnerId;
+            break;
+          }
         }
       } catch {
-        // Ignore malformed referer headers
+        // Ignore invalid referer headers
       }
     }
   }
 
+  const existingRef = context.cookies.get("rcm_ref");
+  const existingSubId = context.cookies.get("rcm_subid");
   const response = await context.next();
 
-  // First-touch rule: keep the original referrer for 90 days (never overwrite on direct return)
-  // To switch to last-partner-wins instead, change `if (partner && !existingRef)` to `if (partner)`
+  const ninetyDays = 90 * 24 * 60 * 60; // 7,776,000 seconds
+  const cookieAttrs = `Max-Age=${ninetyDays}; Path=/; SameSite=Lax; Secure`;
+
+  // First-touch attribution: lock in the original partner for 90 days
   if (partner && !existingRef) {
-    const ninetyDaysInSeconds = 90 * 24 * 60 * 60; // 7,776,000 seconds
-    response.headers.append(
-      "Set-Cookie",
-      `rcm_ref=${encodeURIComponent(partner)}; Max-Age=${ninetyDaysInSeconds}; Path=/; SameSite=Lax; Secure`
-    );
+    const today = new Date().toISOString().slice(0, 10);
+    response.headers.append("Set-Cookie", `rcm_ref=${encodeURIComponent(partner)}; ${cookieAttrs}`);
+    response.headers.append("Set-Cookie", `rcm_subid=${encodeURIComponent(subId || "general")}; ${cookieAttrs}`);
+    response.headers.append("Set-Cookie", `rcm_ref_date=${encodeURIComponent(today)}; ${cookieAttrs}`);
+  } else if (
+    // If the same partner later sends a specific sub-ID, upgrade "general" to that sub-ID
+    partner &&
+    partner === existingRef &&
+    subId &&
+    (!existingSubId || existingSubId === "general")
+  ) {
+    response.headers.append("Set-Cookie", `rcm_subid=${encodeURIComponent(subId)}; ${cookieAttrs}`);
   }
 
   return response;
