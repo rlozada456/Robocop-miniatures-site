@@ -196,7 +196,7 @@
                   <circle cx="12" cy="12" r="9" />
                   <path d="M7.5 6.5c2 2.5 2 8.5 0 11M16.5 6.5c-2 2.5-2 8.5 0 11" stroke-linecap="round" />
                 </svg>
-                Multi-Photo Uploads
+                25 MB Raw Photo Uploads
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-medium text-slate-200">
                 Custom Hand-Painted Finishes
@@ -217,7 +217,7 @@
                 data-jump-baseball="8in"
                 class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-cyanElectric text-obsidian font-bold text-sm hover:bg-cyan-300 transition-all shadow-lg shadow-cyanElectric/20"
               >
-                Submit Baseball Action Photos
+                Submit Baseball Action Photos (Up to 25 MB)
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
@@ -350,11 +350,11 @@
           <article class="rounded-2xl border border-slate-200 bg-canvas p-7 hover:border-cyanDeep/60 transition-all">
             <div class="flex items-center justify-between mb-4">
               <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-obsidian text-cyanElectric font-display font-bold text-sm">01</span>
-              <span class="px-2.5 py-1 rounded-full bg-red-50 text-stitchCrimson text-[11px] font-semibold">Up to 7.5 MB Total</span>
+              <span class="px-2.5 py-1 rounded-full bg-red-50 text-stitchCrimson text-[11px] font-semibold">Up to 25 MB Each</span>
             </div>
             <h3 class="font-display text-lg font-bold text-obsidian mb-2">Upload Game-Day Action Photos</h3>
             <p class="text-sm text-slate-600 leading-relaxed">
-              Submit up to three photos (JPG, PNG, WEBP, or HEIC; 7.5 MB total) of a batting swing, pitching wind-up, fielding play, or dugout pose.
+              Submit up to three high-resolution photos (JPG, PNG, WEBP, HEIC up to 25 MB each) of a batting swing, pitching wind-up, fielding play, or dugout pose.
             </p>
           </article>
 
@@ -459,7 +459,7 @@
     </section>
 
     <!-- =====================================================================
-         5. PHOTO-TO-3D ACTION STUDIO (NETLIFY FORMS)
+         5. PHOTO-TO-3D ACTION STUDIO (NETLIFY FORMS · 25 MB PER PHOTO)
     ====================================================================== -->
     <section id="photo-to-3d" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -473,7 +473,7 @@
                 Upload Action Photos. We Sculpt &amp; Print in 16K.
               </h2>
               <p class="mt-4 text-slate-600 leading-relaxed">
-                Submit up to three photos (<strong class="text-obsidian">up to 7.5 MB total</strong>) from your phone or DSLR. We’ll review your angles, confirm your quote, and send a 3D digital sculpt proof before printing.
+                Submit up to three full-resolution photos (<strong class="text-obsidian">up to 25 MB per file</strong>) directly from your phone or DSLR. We’ll review your angles, confirm your quote, and send a 3D digital sculpt proof before printing.
               </p>
             </div>
 
@@ -492,7 +492,7 @@
             <div class="rounded-2xl bg-canvas border border-slate-200 p-6 space-y-2">
               <h3 class="font-display font-bold text-obsidian text-sm">Supported High-Res Formats</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                JPG, PNG, WEBP, and iPhone HEIC files up to <span class="font-semibold text-obsidian">7.5 MB combined</span>. Resize large photos before uploading. See file sizes and dimensions before you submit.
+                JPG, PNG, WEBP, and iPhone HEIC files up to <span class="font-semibold text-obsidian">25 MB per slot</span> (75 MB total across 3 angles). Live pixel dimensions and file sizes are verified instantly before upload.
               </p>
             </div>
           </div>
@@ -503,10 +503,19 @@
 
               <form
                 id="photo-to-3d-form"
-                name="photo-to-3d-quote" 
-                <input type="hidden" name="referral_partner" id="referral-partner-field" value="direct" />
+                name="photo-to-3d-quote"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="bot-field"
+                enctype="multipart/form-data"
+                class="space-y-6"
+                novalidate
+              >
                 <input type="hidden" name="form-name" value="photo-to-3d-quote" />
                 <input type="hidden" id="estimated-price-input" name="estimated_price" value="$150.00" />
+                <input type="hidden" name="referral_partner" id="referral-partner-field" value="direct" />
+                <input type="hidden" name="referral_subid" id="referral-subid-field" value="none" />
+                <input type="hidden" name="referral_first_visit" id="referral-date-field" value="" />
                 <p class="hidden"><label>Leave blank: <input name="bot-field" /></label></p>
 
                 <!-- Project Type Dropdown -->
@@ -620,10 +629,10 @@
                   </div>
                 </div>
 
-                <!-- 3 Photo Upload Slots -->
+                <!-- 3 High-Resolution File Upload Slots (25 MB per file) -->
                 <div class="space-y-2">
                   <div class="flex items-center justify-between">
-                    <h3 class="font-display text-base font-bold text-obsidian">Reference Photos (Up to 7.5 MB Total)</h3>
+                    <h3 class="font-display text-base font-bold text-obsidian">Reference Photos (Up to 25 MB Each)</h3>
                     <span class="text-[11px] font-mono text-slate-500">JPG · PNG · WEBP · HEIC</span>
                   </div>
 
@@ -640,7 +649,7 @@
                             </svg>
                           </div>
                           <p class="text-xs font-semibold text-slate-700">Drop or Browse</p>
-                          <p class="text-[11px] text-slate-400">7.5 MB combined limit</p>
+                          <p class="text-[11px] text-slate-400">Max 25 MB</p>
                         </div>
                         <div id="preview-1" class="hidden w-full space-y-1.5">
                           <img id="img-1" src="" alt="Primary photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-slate-50" />
@@ -668,7 +677,7 @@
                             </svg>
                           </div>
                           <p class="text-xs font-medium text-slate-600">Add 2nd Angle</p>
-                          <p class="text-[11px] text-slate-400">7.5 MB combined limit</p>
+                          <p class="text-[11px] text-slate-400">Max 25 MB</p>
                         </div>
                         <div id="preview-2" class="hidden w-full space-y-1.5">
                           <img id="img-2" src="" alt="Secondary photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-slate-50" />
@@ -696,7 +705,7 @@
                             </svg>
                           </div>
                           <p class="text-xs font-medium text-slate-600">Add Detail Shot</p>
-                          <p class="text-[11px] text-slate-400">7.5 MB combined limit</p>
+                          <p class="text-[11px] text-slate-400">Max 25 MB</p>
                         </div>
                         <div id="preview-3" class="hidden w-full space-y-1.5">
                           <img id="img-3" src="" alt="Detail photo preview" class="w-full h-20 object-cover rounded-lg border border-slate-200 bg-slate-50" />
@@ -907,6 +916,9 @@
         <p>© 2026 Robocop Miniatures, LLC. All rights reserved.</p>
         <p>16K SLA Precision · Snipcart &amp; Netlify Forms Ready</p>
       </div>
+      <p class="mt-4 text-center sm:text-left text-[11px] text-slate-500">
+        First-party cookies are used solely for shopping cart sessions and 90-day referral partner attribution.
+      </p>
     </div>
   </footer>
 
@@ -1188,7 +1200,7 @@
     (function () {
       'use strict';
 
-      const MAX_PHOTO_BYTES = 7_500_000;
+      const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MB per file
       let activeShopCategory = 'All';
       let activePortfolioFilter = 'All';
       const paintToggleState = {};
@@ -1392,7 +1404,7 @@
       }
 
       /* -----------------------------------------------------------------
-         PHOTO-TO-3D STUDIO: ESTIMATOR & UPLOAD VALIDATION
+         PHOTO-TO-3D STUDIO: ESTIMATOR & 25 MB VALIDATION
       ------------------------------------------------------------------ */
       const SIZE_PRICING = {
         '4in': { label: '4" Figure', raw: 75, painted: 175 },
@@ -1427,38 +1439,33 @@
       }
 
       function formatMB(bytes) {
-        return `${(bytes / 1_000_000).toFixed(2)} MB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
       }
 
       function handleFileSlot(slot, file) {
         const errEl = document.getElementById(`error-${slot}`);
+        const inputEl = document.getElementById(`photo-${slot}`);
         errEl.classList.add('hidden');
         errEl.textContent = '';
 
-        if (!file) {
-          clearSlot(slot);
-          return;
-        }
+        if (!file) return;
         const isHeic = /\.(heic|heif)$/i.test(file.name);
         if (!file.type.startsWith('image/') && !isHeic) {
-          clearSlot(slot);
           errEl.textContent = 'Unsupported file type. Use JPG, PNG, WEBP, or HEIC.';
           errEl.classList.remove('hidden');
+          inputEl.value = '';
           return;
         }
-        const otherBytes = Object.entries(slotFiles).reduce((total, [key, selected]) =>
-          key === slot ? total : total + (selected?.size ?? 0), 0);
-        if (file.size + otherBytes > MAX_PHOTO_BYTES) {
-          clearSlot(slot);
-          errEl.textContent = 'Photos must be 7.5 MB or less combined. Please choose a smaller photo.';
+        if (file.size > MAX_FILE_BYTES) {
+          errEl.textContent = `Exceeds 25 MB limit (${formatMB(file.size)}). Please choose a smaller photo.`;
           errEl.classList.remove('hidden');
+          inputEl.value = '';
           return;
         }
 
         slotFiles[slot] = file;
         const reader = new FileReader();
         reader.onload = function (e) {
-          if (slotFiles[slot] !== file) return;
           const imgEl = document.getElementById(`img-${slot}`);
           const metaEl = document.getElementById(`meta-${slot}`);
           imgEl.src = e.target.result;
@@ -1467,7 +1474,6 @@
 
           const probe = new Image();
           probe.onload = function () {
-            if (slotFiles[slot] !== file) return;
             metaEl.textContent = `${formatMB(file.size)} · ${probe.naturalWidth} × ${probe.naturalHeight} px`;
           };
           probe.src = e.target.result;
@@ -1583,7 +1589,9 @@
           });
 
           input.addEventListener('change', (e) => {
-            handleFileSlot(slot, e.target.files?.[0]);
+            if (e.target.files && e.target.files[0]) {
+              handleFileSlot(slot, e.target.files[0]);
+            }
           });
 
           zone.addEventListener('dragover', (e) => {
@@ -1603,12 +1611,8 @@
                 const dt = new DataTransfer();
                 dt.items.add(e.dataTransfer.files[0]);
                 input.files = dt.files;
-                handleFileSlot(slot, input.files[0]);
-              } catch (_err) {
-                const errEl = document.getElementById(`error-${slot}`);
-                errEl.textContent = 'Drag and drop failed. Select the photo from your device instead.';
-                errEl.classList.remove('hidden');
-              }
+              } catch (_err) {}
+              handleFileSlot(slot, e.dataTransfer.files[0]);
             }
           });
         });
@@ -1631,7 +1635,7 @@
           const email = document.getElementById('customer-email').value.trim();
 
           if (!slotFiles['1']) {
-            errEl.textContent = 'Please upload at least one Primary Action photo.';
+            errEl.textContent = 'Please upload at least one Primary Action photo (up to 25 MB).';
             errEl.classList.remove('hidden');
             return;
           }
@@ -1667,7 +1671,7 @@
           } else {
             document.getElementById('photo-confirmation-ref').textContent = refId;
             document.getElementById('photo-confirmation-text').textContent =
-              `Preview confirmed for ${name} (${quote} est.). No photos were submitted in this local preview.`;
+              `Preview confirmed for ${name} (${quote} est.). Once pushed to GitHub & Netlify, this form will upload your 25 MB photos directly to Netlify Forms.`;
             form.classList.add('hidden');
             document.getElementById('photo-confirmation-panel').classList.remove('hidden');
             showToast('Preview intake confirmed!');
@@ -1685,43 +1689,121 @@
       });
     })();
   </script>
+
+  <!-- =====================================================================
+       90-DAY REFERRAL & SUB-ID TRACKING (diamondlegends3d.com + PARTNERS)
+       Reads first-party cookies from netlify/edge-functions/referral.js,
+       falls back to URL parameters in local/preview environments, and syncs
+       attribution to both Netlify Forms and Snipcart order metadata.
+  ====================================================================== -->
   <script>
-  (function () {
-    function getCookie(name) {
-      const match = document.cookie.match(new RegExp("(^| )" + name + "=([^;]+)"));
-      return match ? decodeURIComponent(match[2]) : null;
-    }
+    (function () {
+      'use strict';
 
-    const referral = getCookie("rcm_ref");
-    if (!referral) return;
+      const NINETY_DAYS_SECONDS = 90 * 24 * 60 * 60; // 7,776,000 seconds
 
-    // 1. Tag Netlify Photo-to-3D / Baseball Quote Form
-    const hiddenField = document.getElementById("referral-partner-field");
-    if (hiddenField) {
-      hiddenField.value = referral;
-    }
+      function cleanParam(val) {
+        return val
+          ? String(val).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 64)
+          : '';
+      }
 
-    // 2. Tag Snipcart Cart & Order Metadata
-    async function syncSnipcartReferral() {
+      function getCookie(name) {
+        const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+        return match ? decodeURIComponent(match[1]) : null;
+      }
+
+      function setCookie(name, value) {
+        const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie =
+          `${name}=${encodeURIComponent(value)}; Max-Age=${NINETY_DAYS_SECONDS}; Path=/; SameSite=Lax${secureFlag}`;
+      }
+
+      // 1. Read existing 90-day cookies (set by Netlify Edge Function or previous visit)
+      let partner = cleanParam(getCookie('rcm_ref'));
+      let subid = cleanParam(getCookie('rcm_subid'));
+      let firstVisit = getCookie('rcm_ref_date') || '';
+
+      // 2. Client-side URL fallback (preserves first-touch & allows same-partner "general" upgrade)
       try {
-        await window.Snipcart.api.cart.update({
-          metadata: { referral_partner: referral },
-        });
-      } catch (err) {
-        console.warn("Snipcart referral metadata sync deferred:", err);
-      }
-    }
+        const params = new URLSearchParams(window.location.search);
+        const urlPartner = cleanParam(params.get('ref'));
+        const urlSubId = cleanParam(
+          params.get('subid') ||
+            params.get('sub_id') ||
+            params.get('aff_sub') ||
+            params.get('pid') ||
+            params.get('utm_content')
+        );
 
-    document.addEventListener("snipcart.ready", () => {
-      // Attach whenever an item is added so the cart session is guaranteed to exist
-      window.Snipcart.events.on("item.added", syncSnipcartReferral);
-      // Also sync immediately if the visitor already has an active cart
-      const state = window.Snipcart.store.getState();
-      if (state && state.cart && state.cart.token) {
-        syncSnipcartReferral();
+        if (urlPartner && !partner) {
+          partner = urlPartner;
+          subid = urlSubId || 'general';
+          firstVisit = new Date().toISOString().slice(0, 10);
+          setCookie('rcm_ref', partner);
+          setCookie('rcm_subid', subid);
+          setCookie('rcm_ref_date', firstVisit);
+        } else if (
+          urlPartner &&
+          urlPartner === partner &&
+          urlSubId &&
+          (!subid || subid === 'general')
+        ) {
+          subid = urlSubId;
+          setCookie('rcm_subid', subid);
+        }
+      } catch (_err) {
+        // Ignore URL parsing issues in restricted environments
       }
-    });
-  })();
-</script>
+
+      if (!partner) return;
+      if (!subid) subid = 'general';
+
+      // 3. Populate hidden Netlify Photo-to-3D form fields (and restore after form reset)
+      function applyFormReferralFields() {
+        const partnerField = document.getElementById('referral-partner-field');
+        const subidField = document.getElementById('referral-subid-field');
+        const dateField = document.getElementById('referral-date-field');
+        if (partnerField) partnerField.value = partner;
+        if (subidField) subidField.value = subid;
+        if (dateField) dateField.value = firstVisit;
+      }
+
+      applyFormReferralFields();
+      const resetBtn = document.getElementById('photo-reset-btn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => setTimeout(applyFormReferralFields, 0));
+      }
+
+      // 4. Sync referral metadata to Snipcart (deduplicated per cart token)
+      let syncedToken = null;
+
+      async function syncSnipcartReferral() {
+        try {
+          if (!window.Snipcart || !window.Snipcart.store || !window.Snipcart.api) return;
+          const state = window.Snipcart.store.getState();
+          const token = state && state.cart ? state.cart.token : null;
+          if (!token || token === syncedToken) return;
+
+          await window.Snipcart.api.cart.update({
+            metadata: {
+              referral_partner: partner,
+              referral_subid: subid,
+              referral_first_visit: firstVisit,
+            },
+          });
+          syncedToken = token;
+        } catch (err) {
+          console.warn('Snipcart referral metadata sync deferred:', err);
+        }
+      }
+
+      document.addEventListener('snipcart.ready', () => {
+        window.Snipcart.events.on('item.added', syncSnipcartReferral);
+        window.Snipcart.events.on('theme.routechanged', syncSnipcartReferral);
+        syncSnipcartReferral();
+      });
+    })();
+  </script>
 </body>
 </html>
